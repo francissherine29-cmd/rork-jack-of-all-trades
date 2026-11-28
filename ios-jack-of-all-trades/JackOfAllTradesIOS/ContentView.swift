@@ -1,0 +1,45 @@
+import SwiftUI
+
+struct ContentView: View {
+    @State private var selection = 0
+
+    var body: some View {
+        TabView(selection: $selection) {
+            Tab("Home", systemImage: "house.fill", value: 0) {
+                TabStack { HomeView() }
+            }
+            Tab("Bookings", systemImage: "calendar", value: 1) {
+                TabStack { BookingsView() }
+            }
+            Tab("Profile", systemImage: "person.fill", value: 2) {
+                TabStack { ProfileView() }
+            }
+        }
+        .tint(Theme.cyan)
+    }
+}
+
+/// A navigation stack that knows every app route.
+private struct TabStack<Root: View>: View {
+    @ViewBuilder let root: () -> Root
+
+    var body: some View {
+        NavigationStack {
+            root()
+                .navigationDestination(for: Route.self) { route in
+                    switch route {
+                    case .category(let id): CategoryView(categoryId: id)
+                    case .provider(let id): ProviderDetailView(providerId: id)
+                    case .register: ProviderRegisterView()
+                    case .privacy: PrivacyView()
+                    }
+                }
+        }
+    }
+}
+
+#Preview {
+    ContentView()
+        .environment(BookingsStore())
+        .environment(ProviderStore())
+}

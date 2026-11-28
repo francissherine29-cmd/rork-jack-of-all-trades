@@ -15,6 +15,14 @@
       "name": "Jack of all Trades Privacy",
       "path": "web-jack-of-all-trades-privacy",
       "framework": "web"
+    },
+    {
+      "name": "Jack of all Trades iOS",
+      "path": "ios-jack-of-all-trades",
+      "framework": "swift",
+      "settings": {
+        "swiftSibling": false
+      }
     }
   ]
 }
