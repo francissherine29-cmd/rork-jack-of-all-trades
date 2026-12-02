@@ -167,26 +167,27 @@ struct ProfileView: View {
 
     private var menu: some View {
         VStack(spacing: 0) {
-            menuRow("bookmark.fill", "Saved Services", badge: "3")
+            NavigationLink(value: Route.savedServices) { menuLabel("bookmark.fill", "Saved Services", badge: "3") }
+                .buttonStyle(PressableStyle())
             Divider().padding(.leading, 60)
-            menuRow("creditcard.fill", "Payment Methods")
+            NavigationLink(value: Route.paymentMethods) { menuLabel("creditcard.fill", "Payment Methods", badge: nil) }
+                .buttonStyle(PressableStyle())
             Divider().padding(.leading, 60)
-            menuRow("bell.fill", "Notifications", badge: "2")
+            NavigationLink(value: Route.notifications) { menuLabel("bell.fill", "Notifications", badge: "2") }
+                .buttonStyle(PressableStyle())
             Divider().padding(.leading, 60)
-            menuRow("mappin.circle.fill", "Saved Addresses")
+            NavigationLink(value: Route.savedAddresses) { menuLabel("mappin.circle.fill", "Saved Addresses", badge: nil) }
+                .buttonStyle(PressableStyle())
             Divider().padding(.leading, 60)
             NavigationLink(value: Route.privacy) {
                 menuLabel("shield.fill", "Security & Privacy", badge: nil)
             }
-            .buttonStyle(.plain)
+            .buttonStyle(PressableStyle())
             Divider().padding(.leading, 60)
-            menuRow("questionmark.circle.fill", "Help & Support")
+            NavigationLink(value: Route.help) { menuLabel("questionmark.circle.fill", "Help & Support", badge: nil) }
+                .buttonStyle(PressableStyle())
         }
         .card()
-    }
-
-    private func menuRow(_ icon: String, _ title: String, badge: String? = nil) -> some View {
-        menuLabel(icon, title, badge: badge)
     }
 
     private func menuLabel(_ icon: String, _ title: String, badge: String?) -> some View {

@@ -32,6 +32,11 @@ private struct TabStack<Root: View>: View {
                     case .provider(let id): ProviderDetailView(providerId: id)
                     case .register: ProviderRegisterView()
                     case .privacy: PrivacyView()
+                    case .savedServices: SavedServicesView()
+                    case .paymentMethods: PaymentMethodsView()
+                    case .notifications: NotificationsView()
+                    case .savedAddresses: SavedAddressesView()
+                    case .help: HelpView()
                     }
                 }
         }

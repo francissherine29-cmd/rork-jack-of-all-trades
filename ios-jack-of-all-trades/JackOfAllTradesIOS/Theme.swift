@@ -37,6 +37,11 @@ enum Route: Hashable {
     case provider(String)
     case register
     case privacy
+    case savedServices
+    case paymentMethods
+    case notifications
+    case savedAddresses
+    case help
 }
 
 /// Pill-shaped filter chip used across screens.
