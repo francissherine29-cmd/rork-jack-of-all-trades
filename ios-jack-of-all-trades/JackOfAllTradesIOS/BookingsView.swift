@@ -36,9 +36,10 @@ struct BookingsView: View {
                     VStack(spacing: 10) {
                         Image(systemName: tab == "upcoming" ? "calendar.badge.plus" : "checkmark.circle")
                             .font(.system(size: 44)).foregroundStyle(Theme.border)
-                        Text("No \(tab) bookings").font(.system(size: 18, weight: .bold)).foregroundStyle(Theme.textDark)
-                        Text(tab == "upcoming" ? "Book a service from the Home tab and it will show up here."
-                                               : "Finished bookings will appear here.")
+                        Text(tab == "upcoming" ? LocalizedStringKey("No upcoming bookings") : LocalizedStringKey("No completed bookings"))
+                            .font(.system(size: 18, weight: .bold)).foregroundStyle(Theme.textDark)
+                        Text(LocalizedStringKey(tab == "upcoming" ? "Book a service from the Home tab and it will show up here."
+                                               : "Finished bookings will appear here."))
                             .font(.system(size: 14)).foregroundStyle(Theme.textMuted).multilineTextAlignment(.center)
                     }
                     .padding(40)
@@ -71,7 +72,7 @@ struct BookingsView: View {
         Button {
             withAnimation(.snappy) { tab = value }
         } label: {
-            Text(title)
+            Text(LocalizedStringKey(title))
                 .font(.system(size: 14, weight: .semibold))
                 .foregroundStyle(tab == value ? Theme.cyan : .white)
                 .frame(maxWidth: .infinity)
@@ -142,7 +143,7 @@ private struct StatusBadge: View {
         case .completed: ("#F1F5F9", "#475569")
         case .cancelled: ("#FEE2E2", "#DC2626")
         }
-        Text(status.label)
+        Text(LocalizedStringKey(status.label))
             .font(.system(size: 12, weight: .semibold))
             .foregroundStyle(Color(hex: fg))
             .padding(.horizontal, 10).padding(.vertical, 4)

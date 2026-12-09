@@ -118,8 +118,8 @@ struct NotificationsView: View {
                             .frame(width: 38, height: 38)
                             .background(Color(hex: "#E0F2FE"), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
                         VStack(alignment: .leading, spacing: 3) {
-                            Text(title).font(.system(size: 15, weight: .semibold)).foregroundStyle(Theme.textDark)
-                            Text(body).font(.system(size: 14)).foregroundStyle(Theme.textMuted)
+                            Text(LocalizedStringKey(title)).font(.system(size: 15, weight: .semibold)).foregroundStyle(Theme.textDark)
+                            Text(LocalizedStringKey(body)).font(.system(size: 14)).foregroundStyle(Theme.textMuted)
                         }
                         Spacer(minLength: 0)
                     }
@@ -137,9 +137,9 @@ struct NotificationsView: View {
 
 struct SavedAddressesView: View {
     private let addresses: [(String, String, String)] = [
-        ("house.fill", "Home", "Rainbow Road 12, Cul-de-Sac"),
-        ("bag.fill", "Work", "Front Street 44, Philipsburg"),
-        ("suitcase.fill", "Other", "Maho Beach Resort, Villa 8"),
+        ("house.fill", "Home Address", "Rainbow Road 12, Cul-de-Sac"),
+        ("bag.fill", "Work Address", "Front Street 44, Philipsburg"),
+        ("suitcase.fill", "Other Address", "Maho Beach Resort, Villa 8"),
     ]
 
     var body: some View {
@@ -152,7 +152,7 @@ struct SavedAddressesView: View {
                             .frame(width: 38, height: 38)
                             .background(Color(hex: "#E0F2FE"), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
                         VStack(alignment: .leading, spacing: 2) {
-                            Text(title).font(.system(size: 15, weight: .semibold)).foregroundStyle(Theme.textDark)
+                            Text(LocalizedStringKey(title)).font(.system(size: 15, weight: .semibold)).foregroundStyle(Theme.textDark)
                             Text(address).font(.system(size: 14)).foregroundStyle(Theme.textMuted)
                         }
                         Spacer(minLength: 0)
@@ -184,7 +184,7 @@ struct HelpView: View {
                         "How do I delete my account and data?",
                     ], id: \.self) { question in
                         HStack {
-                            Text(question).font(.system(size: 14)).foregroundStyle(Theme.textBody)
+                            Text(LocalizedStringKey(question)).font(.system(size: 14)).foregroundStyle(Theme.textBody)
                             Spacer()
                             Image(systemName: "chevron.down").font(.system(size: 12)).foregroundStyle(Theme.textMuted)
                         }

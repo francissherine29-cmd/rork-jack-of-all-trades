@@ -23,8 +23,8 @@ struct PrivacyView: View {
                     .padding(.bottom, 4)
                 ForEach(sections, id: \.0) { title, body in
                     VStack(alignment: .leading, spacing: 8) {
-                        Text(title).font(.system(size: 16, weight: .bold)).foregroundStyle(Theme.textDark)
-                        Text(body).font(.system(size: 14)).foregroundStyle(Theme.textMuted).lineSpacing(3)
+                        Text(LocalizedStringKey(title)).font(.system(size: 16, weight: .bold)).foregroundStyle(Theme.textDark)
+                        Text(LocalizedStringKey(body)).font(.system(size: 14)).foregroundStyle(Theme.textMuted).lineSpacing(3)
                     }
                     .padding(16)
                     .frame(maxWidth: .infinity, alignment: .leading)

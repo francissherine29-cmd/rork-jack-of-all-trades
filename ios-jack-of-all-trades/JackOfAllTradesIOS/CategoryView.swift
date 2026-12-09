@@ -27,8 +27,8 @@ struct CategoryView: View {
                         .foregroundStyle(.white)
                         .frame(width: 72, height: 72)
                         .background(.white.opacity(0.2), in: Circle())
-                    Text(category.name).font(.system(size: 26, weight: .heavy)).foregroundStyle(.white)
-                    Text(category.description).font(.system(size: 15)).foregroundStyle(.white.opacity(0.9))
+                    Text(LocalizedStringKey(category.name)).font(.system(size: 26, weight: .heavy)).foregroundStyle(.white)
+                    Text(LocalizedStringKey(category.description)).font(.system(size: 15)).foregroundStyle(.white.opacity(0.9))
                         .multilineTextAlignment(.center)
                 }
                 .frame(maxWidth: .infinity)
@@ -63,7 +63,8 @@ struct CategoryView: View {
                 }
                 .padding(.top, 20)
 
-                Text("\(providers.count) provider\(providers.count == 1 ? "" : "s") available")
+                Text(providers.count == 1 ? LocalizedStringKey("1 provider available")
+                                          : LocalizedStringKey("\(providers.count) providers available"))
                     .font(.system(size: 14, weight: .medium))
                     .foregroundStyle(Theme.textMuted)
                     .padding(.horizontal, 16)

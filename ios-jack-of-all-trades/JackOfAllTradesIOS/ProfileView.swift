@@ -23,6 +23,7 @@ struct ProfileView: View {
     @Environment(ProviderStore.self) private var providerStore
     @Environment(\.openURL) private var openURL
     @State private var showLogoutInfo = false
+    @AppStorage("appLanguage") private var appLanguage = "en"
 
     var body: some View {
         ScrollView {
@@ -39,6 +40,7 @@ struct ProfileView: View {
                     profileCard.offset(y: -32).padding(.bottom, -32)
                     providerSection
                     stats
+                    languageRow
                     menu
                     deletion
                     logout
@@ -96,7 +98,7 @@ struct ProfileView: View {
                         .background(Color(hex: "#E0F2FE"), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
                     VStack(alignment: .leading, spacing: 4) {
                         Text("Provider Account").font(.system(size: 16, weight: .bold)).foregroundStyle(Theme.textDark)
-                        Label(approved ? "Approved" : "Pending Review",
+                        Label(approved ? LocalizedStringKey("Approved") : LocalizedStringKey("Pending Review"),
                               systemImage: approved ? "checkmark.circle.fill" : "hourglass")
                             .font(.system(size: 12, weight: .semibold))
                             .foregroundStyle(approved ? Theme.green : Theme.amber)
@@ -160,9 +162,31 @@ struct ProfileView: View {
     private func stat(_ value: String, _ label: String) -> some View {
         VStack(spacing: 4) {
             Text(value).font(.system(size: 22, weight: .heavy)).foregroundStyle(Theme.cyan)
-            Text(label).font(.system(size: 12)).foregroundStyle(Theme.textMuted)
+            Text(LocalizedStringKey(label)).font(.system(size: 12)).foregroundStyle(Theme.textMuted)
         }
         .frame(maxWidth: .infinity)
+    }
+
+    private var languageRow: some View {
+        HStack(spacing: 12) {
+            Image(systemName: "globe")
+                .font(.system(size: 16))
+                .foregroundStyle(Theme.cyan)
+                .frame(width: 36, height: 36)
+                .background(Color(hex: "#E0F2FE"), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+            Text("Language").font(.system(size: 15, weight: .medium)).foregroundStyle(Theme.textDark)
+            Spacer()
+            Picker("Language", selection: $appLanguage) {
+                Text("English").tag("en")
+                Text("Español").tag("es")
+                Text("Français").tag("fr")
+            }
+            .pickerStyle(.menu)
+            .tint(Theme.textMuted)
+        }
+        .padding(.horizontal, 12)
+        .padding(.vertical, 6)
+        .card()
     }
 
     private var menu: some View {
@@ -197,7 +221,7 @@ struct ProfileView: View {
                 .foregroundStyle(Theme.cyan)
                 .frame(width: 36, height: 36)
                 .background(Color(hex: "#E0F2FE"), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
-            Text(title).font(.system(size: 15, weight: .medium)).foregroundStyle(Theme.textDark)
+            Text(LocalizedStringKey(title)).font(.system(size: 15, weight: .medium)).foregroundStyle(Theme.textDark)
             Spacer()
             if let badge {
                 Text(badge)

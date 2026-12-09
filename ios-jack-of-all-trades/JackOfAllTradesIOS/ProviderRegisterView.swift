@@ -58,7 +58,7 @@ struct ProviderRegisterView: View {
                             showSuccess = true
                         }
                     } label: {
-                        Text(step < 4 ? "Continue" : "Pay $\(signupFee) & Submit")
+                        Text(step < 4 ? LocalizedStringKey("Continue") : LocalizedStringKey("Pay $\(signupFee) & Submit"))
                             .font(.system(size: 16, weight: .bold))
                             .foregroundStyle(.white)
                             .frame(maxWidth: .infinity)
@@ -211,7 +211,7 @@ private struct StepCard<Content: View>: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text(title).font(.system(size: 16, weight: .bold)).foregroundStyle(Theme.textDark)
+            Text(LocalizedStringKey(title)).font(.system(size: 16, weight: .bold)).foregroundStyle(Theme.textDark)
                 .padding(.bottom, 4)
             content()
         }
@@ -230,12 +230,12 @@ private struct FormField: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text(label).font(.system(size: 13, weight: .medium)).foregroundStyle(Theme.textMuted)
+            Text(LocalizedStringKey(label)).font(.system(size: 13, weight: .medium)).foregroundStyle(Theme.textMuted)
             Group {
                 if multiline {
-                    TextField(label, text: $text, axis: .vertical).lineLimit(3...6)
+                    TextField(LocalizedStringKey(label), text: $text, axis: .vertical).lineLimit(3...6)
                 } else {
-                    TextField(label, text: $text)
+                    TextField(LocalizedStringKey(label), text: $text)
                 }
             }
             .keyboardType(keyboard)
@@ -264,7 +264,7 @@ private struct DocumentSlot: View {
                     .font(.system(size: 22))
                     .foregroundStyle(attached ? Theme.green : Theme.cyan)
                     .contentTransition(.symbolEffect(.replace))
-                Text(attached ? "\(label) • attached" : label)
+                Text(attached ? LocalizedStringKey("\(label) • attached") : LocalizedStringKey(label))
                     .font(.system(size: 14, weight: .medium))
                     .foregroundStyle(attached ? Color(hex: "#15803D") : Theme.textDark)
                 Spacer()

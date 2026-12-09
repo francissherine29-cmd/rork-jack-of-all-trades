@@ -6,7 +6,7 @@ struct ProviderDetailView: View {
     @Environment(\.openURL) private var openURL
     @State private var isFavorite = false
     @State private var showMessageOptions = false
-    @State private var bookedMessage: String?
+    @State private var showBooked = false
     @State private var bookTrigger = 0
 
     var body: some View {
@@ -139,7 +139,7 @@ struct ProviderDetailView: View {
                 Button {
                     bookings.add(service: category.name, provider: provider.name, date: "Today", time: "ASAP", price: "$\(price)")
                     bookTrigger += 1
-                    bookedMessage = "Booked \(provider.name). You'll find it under Bookings."
+                    showBooked = true
                 } label: {
                     Text("Book Now")
                         .font(.system(size: 16, weight: .bold))
@@ -162,10 +162,10 @@ struct ProviderDetailView: View {
         } message: {
             Text("How would you like to send your message?")
         }
-        .alert("Booking confirmed", isPresented: Binding(get: { bookedMessage != nil }, set: { if !$0 { bookedMessage = nil } })) {
+        .alert("Booking confirmed", isPresented: $showBooked) {
             Button("OK", role: .cancel) {}
         } message: {
-            Text(bookedMessage ?? "")
+            Text("Booked \(provider.name). You'll find it under Bookings.")
         }
     }
 
@@ -185,7 +185,7 @@ struct ProviderDetailView: View {
                 }
             VStack(alignment: .leading, spacing: 4) {
                 Text(provider.name).font(.system(size: 20, weight: .heavy)).foregroundStyle(Theme.textDark)
-                Text(category.name).font(.system(size: 14)).foregroundStyle(Theme.textMuted)
+                Text(LocalizedStringKey(category.name)).font(.system(size: 14)).foregroundStyle(Theme.textMuted)
                 HStack(spacing: 8) {
                     HStack(spacing: 4) {
                         Image(systemName: "star.fill").font(.system(size: 11))
@@ -221,14 +221,14 @@ struct ProviderDetailView: View {
         VStack(spacing: 6) {
             Image(systemName: icon).font(.system(size: 18)).foregroundStyle(accent)
             Text(value).font(.system(size: 16, weight: .bold)).foregroundStyle(Theme.textDark).lineLimit(1).minimumScaleFactor(0.7)
-            Text(label).font(.system(size: 12)).foregroundStyle(Theme.textMuted)
+            Text(LocalizedStringKey(label)).font(.system(size: 12)).foregroundStyle(Theme.textMuted)
         }
         .frame(maxWidth: .infinity)
     }
 
     private func section<C: View>(_ title: String, @ViewBuilder content: () -> C) -> some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text(title).font(.system(size: 18, weight: .bold)).foregroundStyle(Theme.textDark)
+            Text(LocalizedStringKey(title)).font(.system(size: 18, weight: .bold)).foregroundStyle(Theme.textDark)
             content()
         }
         .padding(.horizontal, 16)
@@ -239,7 +239,7 @@ struct ProviderDetailView: View {
     private func trustBadge(_ icon: String, _ label: String, _ tint: Color) -> some View {
         HStack(spacing: 6) {
             Image(systemName: icon).font(.system(size: 15)).foregroundStyle(tint)
-            Text(label).font(.system(size: 12, weight: .semibold)).foregroundStyle(Theme.textBody).lineLimit(1).minimumScaleFactor(0.8)
+            Text(LocalizedStringKey(label)).font(.system(size: 12, weight: .semibold)).foregroundStyle(Theme.textBody).lineLimit(1).minimumScaleFactor(0.8)
         }
         .frame(maxWidth: .infinity)
         .padding(.horizontal, 8).padding(.vertical, 12)

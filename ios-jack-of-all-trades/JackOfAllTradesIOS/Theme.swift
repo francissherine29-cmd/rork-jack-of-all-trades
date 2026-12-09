@@ -53,7 +53,7 @@ struct ChipButton: View {
 
     var body: some View {
         Button(action: action) {
-            Text(label)
+            Text(LocalizedStringKey(label))
                 .font(.system(size: 13, weight: .medium))
                 .foregroundStyle(selected ? .white : Theme.textMuted)
                 .padding(.horizontal, 14)

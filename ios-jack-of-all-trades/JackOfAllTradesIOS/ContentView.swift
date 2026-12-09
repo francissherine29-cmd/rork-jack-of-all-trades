@@ -2,6 +2,8 @@ import SwiftUI
 
 struct ContentView: View {
     @State private var selection = 0
+    /// "" follows the phone's language; "es" / "fr" / "en" force one.
+    @AppStorage("appLanguage") private var appLanguage = "en"
 
     var body: some View {
         TabView(selection: $selection) {
@@ -16,6 +18,7 @@ struct ContentView: View {
             }
         }
         .tint(Theme.cyan)
+        .environment(\.locale, appLanguage.isEmpty ? .current : Locale(identifier: appLanguage))
     }
 }
 

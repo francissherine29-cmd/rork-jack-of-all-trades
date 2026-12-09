@@ -1,0 +1,556 @@
+{
+  "sourceLanguage" : "en",
+  "version" : "1.0",
+  "strings" : {
+    "Home" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Inicio" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Accueil" } } } },
+    "Bookings" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Reservas" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Réservations" } } } },
+    "Profile" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Perfil" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Profil" } } } },
+
+    "Find trusted local services across St. Maarten" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Encuentra servicios locales de confianza en San Martín" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Trouvez des services locaux de confiance à Saint-Martin" } } } },
+    "Try \"massage\", \"plumber\" or \"taxi\"" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Prueba \"masaje\", \"plomero\" o \"taxi\"" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Essayez « massage », « plombier » ou « taxi »" } } } },
+    "Clear search" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Borrar búsqueda" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Effacer la recherche" } } } },
+    "Select Area" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Seleccionar zona" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Choisir une zone" } } } },
+    "All Areas" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Todas las zonas" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Toutes les zones" } } } },
+    "When do you need it?" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "¿Cuándo lo necesitas?" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Pour quand ?" } } } },
+    "Anytime" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "En cualquier momento" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "À tout moment" } } } },
+    "Services" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Servicios" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Services" } } } },
+    "Top Rated" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Mejor valorados" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Les mieux notés" } } } },
+    "No results for \"%@\"" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Sin resultados para \"%@\"" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Aucun résultat pour « %@ »" } } } },
+    "Try a simpler word, like:" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Prueba con una palabra más simple, por ejemplo:" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Essayez un mot plus simple, comme :" } } } },
+    "Providers" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Proveedores" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Prestataires" } } } },
+
+    "Landscaping" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Paisajismo" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Jardinage" } } } },
+    "Lawn care, gardening, tree trimming" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Cuidado de césped, jardinería, poda de árboles" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Entretien de pelouse, jardinage, élagage" } } } },
+    "Taxi & Transport" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Taxi y Transporte" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Taxi et Transport" } } } },
+    "Airport transfers, island tours, rides" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Traslados al aeropuerto, tours por la isla, viajes" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Transferts aéroport, tours de l'île, trajets" } } } },
+    "Babysitting" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Cuidado de Niños" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Garde d'enfants" } } } },
+    "Child care and nanny services" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Cuidado infantil y servicios de niñera" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Garde d'enfants et services de nounou" } } } },
+    "Food Delivery" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Entrega de Comida" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Livraison de repas" } } } },
+    "Restaurant meals delivered to you" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Comidas de restaurantes a tu puerta" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Repas de restaurants livrés chez vous" } } } },
+    "Home Repair" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Reparaciones del Hogar" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Réparations à domicile" } } } },
+    "Plumbing, electrical, handyman" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Plomería, electricidad, mantenimiento" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Plomberie, électricité, bricolage" } } } },
+    "Cleaning" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Limpieza" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Nettoyage" } } } },
+    "House cleaning and deep cleaning" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Limpieza del hogar y limpieza a fondo" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Nettoyage de maison et grand nettoyage" } } } },
+    "Pet Care" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Cuidado de Mascotas" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Soins aux animaux" } } } },
+    "Dog walking, pet sitting, grooming" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Paseo de perros, guardería y aseo de mascotas" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Promenade de chiens, garde et toilettage" } } } },
+    "Moving & Hauling" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Mudanzas y Fletes" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Déménagement et transport" } } } },
+    "Furniture moving, deliveries" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Traslado de muebles, entregas" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Déplacement de meubles, livraisons" } } } },
+    "Construction" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Construcción" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Construction" } } } },
+    "Renovations, painting, repairs" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Renovaciones, pintura, reparaciones" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Rénovations, peinture, réparations" } } } },
+    "Property Care" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Cuidado de Propiedades" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Entretien de propriétés" } } } },
+    "Pool maintenance, property management" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Mantenimiento de piscina, gestión de propiedades" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Entretien de piscine, gestion de propriétés" } } } },
+    "Car Rental" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Alquiler de Autos" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Location de voitures" } } } },
+    "Rent vehicles for island exploration" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Alquila vehículos para explorar la isla" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Louez des véhicules pour explorer l'île" } } } },
+    "Mechanic" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Mecánico" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Mécanique" } } } },
+    "Auto repairs, maintenance, towing" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Reparaciones, mantenimiento y grúas" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Réparations, entretien et remorquage" } } } },
+    "Tutoring" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Clases Particulares" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Cours particuliers" } } } },
+    "Academic tutoring, test prep, lessons" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Tutorías, preparación de exámenes, lecciones" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Tutorat, préparation aux examens, leçons" } } } },
+    "Hair Care" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Cuidado del Cabello" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Soins capillaires" } } } },
+    "Haircuts, styling, braids, treatments" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Cortes, peinados, trenzas y tratamientos" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Coupes, coiffage, tresses et soins" } } } },
+    "Pool Service" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Servicio de Piscinas" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Entretien de piscines" } } } },
+    "Pool cleaning, maintenance, repairs" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Limpieza, mantenimiento y reparación de piscinas" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Nettoyage, entretien et réparations de piscines" } } } },
+    "Self Care" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Bienestar Personal" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Bien-être" } } } },
+    "Manicure, pedicure, massage" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Manicura, pedicura, masaje" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Manucure, pédicure, massage" } } } },
+
+    "1 hour" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "1 hora" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "1 heure" } } } },
+    "2 hours" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "2 horas" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "2 heures" } } } },
+    "Today" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Hoy" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Aujourd'hui" } } } },
+    "Tomorrow" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Mañana" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Demain" } } } },
+
+    "Category not found" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Categoría no encontrada" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Catégorie introuvable" } } } },
+    "Filter by Area" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Filtrar por zona" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Filtrer par zone" } } } },
+    "Response Time" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Tiempo de respuesta" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Temps de réponse" } } } },
+    "Any Time" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Cualquier momento" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "N'importe quand" } } } },
+    "1 provider available" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "1 proveedor disponible" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "1 prestataire disponible" } } } },
+    "%lld providers available" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "%lld proveedores disponibles" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "%lld prestataires disponibles" } } } },
+    "No providers found" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "No se encontraron proveedores" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Aucun prestataire trouvé" } } } },
+    "Try adjusting your filters or check back later" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Ajusta los filtros o vuelve más tarde" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Ajustez vos filtres ou revenez plus tard" } } } },
+    "Available" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Disponible" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Disponible" } } } },
+    "(%lld reviews)" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "(%lld reseñas)" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "(%lld avis)" } } } },
+    "Typically responds in %@" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Suele responder en %@" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Répond généralement en %@" } } } },
+    "Book Now" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Reservar" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Réserver" } } } },
+
+    "Provider not found" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Proveedor no encontrado" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Prestataire introuvable" } } } },
+    "About" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Acerca de" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "À propos" } } } },
+    "Service Areas" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Zonas de servicio" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Zones desservies" } } } },
+    "Availability" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Disponibilidad" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Disponibilité" } } } },
+    "Available Now" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Disponible ahora" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Disponible maintenant" } } } },
+    "Can arrive in %@" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Puede llegar en %@" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Peut arriver dans %@" } } } },
+    "Trust & Safety" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Confianza y Seguridad" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Confiance et sécurité" } } } },
+    "Verified" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Verificado" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Vérifié" } } } },
+    "Reliable" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Confiable" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Fiable" } } } },
+    "Message" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Mensaje" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Message" } } } },
+    "Call" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Llamar" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Appeler" } } } },
+    "Starting from" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Desde" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "À partir de" } } } },
+    "Message %@" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Mensaje a %@" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Message à %@" } } } },
+    "Text message (SMS)" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Mensaje de texto (SMS)" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Message texte (SMS)" } } } },
+    "Cancel" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Cancelar" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Annuler" } } } },
+    "How would you like to send your message?" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "¿Cómo quieres enviar tu mensaje?" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Comment voulez-vous envoyer votre message ?" } } } },
+    "Booking confirmed" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Reserva confirmada" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Réservation confirmée" } } } },
+    "Booked %@. You'll find it under Bookings." : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Reservaste a %@. Lo encontrarás en Reservas." } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "%@ réservé. Vous le trouverez dans Réservations." } } } },
+    "Unfavorite" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Quitar de favoritos" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Retirer des favoris" } } } },
+    "Favorite" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Favorito" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Ajouter aux favoris" } } } },
+    "Response" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Respuesta" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Réponse" } } } },
+    "Arrival" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Llegada" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Arrivée" } } } },
+    "Price Range" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Rango de precio" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Gamme de prix" } } } },
+
+    "My Bookings" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Mis Reservas" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Mes réservations" } } } },
+    "Upcoming" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Próximas" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "À venir" } } } },
+    "Completed" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Completadas" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Terminées" } } } },
+    "No upcoming bookings" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "No tienes reservas próximas" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Aucune réservation à venir" } } } },
+    "No completed bookings" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "No tienes reservas completadas" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Aucune réservation terminée" } } } },
+    "Book a service from the Home tab and it will show up here." : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Reserva un servicio desde la pestaña Inicio y aparecerá aquí." } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Réservez un service depuis l'onglet Accueil et il apparaîtra ici." } } } },
+    "Finished bookings will appear here." : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Las reservas terminadas aparecerán aquí." } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Les réservations terminées apparaîtront ici." } } } },
+    "Cancel this booking?" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "¿Cancelar esta reserva?" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Annuler cette réservation ?" } } } },
+    "Cancel Booking" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Cancelar Reserva" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Annuler la réservation" } } } },
+    "Keep Booking" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Mantener Reserva" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Garder la réservation" } } } },
+    "%@ with %@" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "%1$@ con %2$@" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "%1$@ avec %2$@" } } } },
+    "Confirmed" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Confirmada" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Confirmée" } } } },
+    "Cancelled" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Cancelada" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Annulée" } } } },
+
+    "Log Out" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Cerrar Sesión" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Se déconnecter" } } } },
+    "Accounts are coming soon. Your bookings stay saved on this device." : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Las cuentas llegan pronto. Tus reservas quedan guardadas en este dispositivo." } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Les comptes arrivent bientôt. Vos réservations restent enregistrées sur cet appareil." } } } },
+    "Member since March 2026" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Miembro desde marzo de 2026" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Membre depuis mars 2026" } } } },
+    "Provider Account" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Cuenta de Proveedor" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Compte prestataire" } } } },
+    "Approved" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Aprobada" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Approuvée" } } } },
+    "Pending Review" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "En Revisión" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "En cours d'examen" } } } },
+    "Available for bookings" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Disponible para reservas" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Disponible pour les réservations" } } } },
+    "Your application is under review. We'll notify you once approved." : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Tu solicitud está en revisión. Te avisaremos cuando sea aprobada." } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Votre demande est en cours d'examen. Nous vous préviendrons dès qu'elle sera approuvée." } } } },
+    "Become a Provider" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Conviértete en Proveedor" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Devenir prestataire" } } } },
+    "Offer your services and earn money" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Ofrece tus servicios y gana dinero" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Proposez vos services et gagnez de l'argent" } } } },
+    "Rating" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Calificación" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Note" } } } },
+    "Favorites" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Favoritos" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Favoris" } } } },
+    "Saved Services" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Servicios Guardados" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Services enregistrés" } } } },
+    "Payment Methods" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Métodos de Pago" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Moyens de paiement" } } } },
+    "Notifications" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Notificaciones" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Notifications" } } } },
+    "Saved Addresses" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Direcciones Guardadas" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Adresses enregistrées" } } } },
+    "Security & Privacy" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Seguridad y Privacidad" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Sécurité et confidentialité" } } } },
+    "Help & Support" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Ayuda y Soporte" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Aide et assistance" } } } },
+    "Request Account & Data Deletion" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Solicitar Eliminación de Cuenta y Datos" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Demander la suppression du compte et des données" } } } },
+    "Language" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Idioma" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Langue" } } } },
+
+    "Last updated: September 2026" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Última actualización: septiembre de 2026" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Dernière mise à jour : septembre 2026" } } } },
+    "Data We Collect" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Datos que Recopilamos" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Données que nous collectons" } } } },
+    "We collect your name, email address, phone number, and booking history. Service providers who register also submit verification documents (photo, ID or passport, and business license or work permit), which are used only for identity verification." : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Recopilamos tu nombre, correo electrónico, número de teléfono e historial de reservas. Los proveedores que se registran también envían documentos de verificación (foto, identificación o pasaporte, y licencia comercial o permiso de trabajo), que se usan solo para verificar su identidad." } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Nous collectons votre nom, votre adresse e-mail, votre numéro de téléphone et votre historique de réservations. Les prestataires inscrits envoient également des documents de vérification (photo, pièce d'identité ou passeport, et licence commerciale ou permis de travail), utilisés uniquement pour la vérification d'identité." } } } },
+    "How We Use Your Data" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Cómo Usamos tus Datos" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Comment nous utilisons vos données" } } } },
+    "Your data is used to connect you with local service providers, process bookings, and verify provider identities. We never sell your personal information to third parties." : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Tus datos se usan para conectarte con proveedores locales, procesar reservas y verificar la identidad de los proveedores. Nunca vendemos tu información personal a terceros." } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Vos données servent à vous mettre en relation avec des prestataires locaux, traiter les réservations et vérifier l'identité des prestataires. Nous ne vendons jamais vos informations personnelles à des tiers." } } } },
+    "Location & Areas" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Ubicación y Zonas" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Localisation et zones" } } } },
+    "The app shows providers by the St. Maarten areas you select. We do not track your location in the background." : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "La app muestra proveedores según las zonas de San Martín que selecciones. No rastreamos tu ubicación en segundo plano." } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "L'app affiche les prestataires selon les zones de Saint-Martin que vous choisissez. Nous ne suivons pas votre position en arrière-plan." } } } },
+    "Data Storage & Offline Use" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Almacenamiento y Uso sin Conexión" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Stockage et utilisation hors ligne" } } } },
+    "Bookings and preferences are stored on your device so the app works offline. Changes made offline are marked as pending and synced when you reconnect." : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Las reservas y preferencias se guardan en tu dispositivo para que la app funcione sin conexión. Los cambios sin conexión se marcan como pendientes y se sincronizan al reconectarte." } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Les réservations et préférences sont enregistrées sur votre appareil pour que l'app fonctionne hors ligne. Les modifications hors ligne sont marquées en attente et synchronisées à la reconnexion." } } } },
+    "Account & Data Deletion" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Eliminación de Cuenta y Datos" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Suppression du compte et des données" } } } },
+    "You may request permanent deletion of your account and all associated data at any time by emailing us. Requests are processed within 30 days." : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Puedes solicitar la eliminación permanente de tu cuenta y todos los datos asociados en cualquier momento escribiéndonos. Las solicitudes se procesan en un plazo de 30 días." } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Vous pouvez demander à tout moment la suppression définitive de votre compte et de toutes les données associées en nous écrivant. Les demandes sont traitées sous 30 jours." } } } },
+    "View Privacy Policy Online" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Ver Política de Privacidad en Línea" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Voir la politique de confidentialité en ligne" } } } },
+    "Questions? Contact %@" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "¿Preguntas? Contacta a %@" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Des questions ? Contactez %@" } } } },
+    "Privacy Policy" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Política de Privacidad" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Politique de confidentialité" } } } },
+
+    "Continue" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Continuar" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Continuer" } } } },
+    "Pay $%lld & Submit" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Pagar $%lld y Enviar" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Payer %lld $ et envoyer" } } } },
+    "Step %lld of 4" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Paso %lld de 4" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Étape %lld sur 4" } } } },
+    "Back" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Atrás" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Retour" } } } },
+    "Application Submitted" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Solicitud Enviada" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Demande envoyée" } } } },
+    "Done" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Listo" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Terminé" } } } },
+    "Thanks for applying! Your application and $%lld signup fee have been received. We'll review your verification documents and notify you once approved." : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "¡Gracias por postularte! Hemos recibido tu solicitud y la cuota de $%lld. Revisaremos tus documentos de verificación y te avisaremos cuando sea aprobada." } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Merci pour votre candidature ! Votre demande et les frais d'inscription de %lld $ ont bien été reçus. Nous examinerons vos documents de vérification et vous préviendrons une fois approuvés." } } } },
+    "Business Information" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Información del Negocio" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Informations sur l'entreprise" } } } },
+    "Annual $%lld USD signup fee required at the end of this application." : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Se requiere una cuota anual de $%lld USD al final de esta solicitud." } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Des frais d'inscription annuels de %lld $ USD sont requis à la fin de cette demande." } } } },
+    "Business name" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Nombre del negocio" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Nom de l'entreprise" } } } },
+    "Service category" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Categoría de servicio" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Catégorie de service" } } } },
+    "Primary area" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Zona principal" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Zone principale" } } } },
+    "Phone number" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Número de teléfono" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Numéro de téléphone" } } } },
+    "Email address" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Correo electrónico" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Adresse e-mail" } } } },
+    "Describe your services" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Describe tus servicios" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Décrivez vos services" } } } },
+    "Verify Your Identity" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Verifica tu Identidad" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Vérifiez votre identité" } } } },
+    "Upload clear photos of each document. Applications are reviewed within 2 business days." : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Sube fotos claras de cada documento. Las solicitudes se revisan en un plazo de 2 días hábiles." } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Téléversez des photos claires de chaque document. Les demandes sont examinées sous 2 jours ouvrés." } } } },
+    "Profile photo" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Foto de perfil" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Photo de profil" } } } },
+    "ID type" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Tipo de Identificación" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Type de pièce d'identité" } } } },
+    "ID Card" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Carnet de Identidad" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Carte d'identité" } } } },
+    "Passport" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Pasaporte" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Passeport" } } } },
+    "ID card" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Carnet de Identidad" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Carte d'identité" } } } },
+    "Business license / work permit" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Licencia comercial / Permiso de trabajo" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Licence commerciale / Permis de travail" } } } },
+    "Payment Method" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Método de Pago" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Moyen de paiement" } } } },
+    "Your card will be charged the $%lld signup fee when you submit your application." : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Se cobrará la cuota de $%lld a tu tarjeta cuando envíes la solicitud." } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Votre carte sera débitée des frais d'inscription de %lld $ lorsque vous soumettrez votre demande." } } } },
+    "Cardholder name" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Nombre del titular" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Nom du titulaire" } } } },
+    "Card number" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Número de tarjeta" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Numéro de carte" } } } },
+    "Annual Provider Signup Fee" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Cuota Anual de Registro" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Frais d'inscription annuels" } } } },
+    "This fee keeps the marketplace trusted and verified. It covers identity checks, document review, and your listing for one full year. You'll be charged when you tap \"Pay & Submit\" below." : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Esta cuota mantiene el mercado confiable y verificado. Cubre la verificación de identidad, la revisión de documentos y tu listado por un año completo. Se te cobrará al tocar \"Pagar y Enviar\" abajo." } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Ces frais maintiennent la place de marché fiable et vérifiée. Ils couvrent la vérification d'identité, l'examen des documents et votre inscription pendant un an. Le prélèvement s'effectue lorsque vous touchez « Payer et envoyer » ci-dessous." } } } },
+    "Card ending %@" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Tarjeta que termina en %@" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Carte se terminant par %@" } } } },
+    "%@ • attached" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "%@ • adjunto" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "%@ • joint" } } } },
+
+    "Add payment method" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Agregar método de pago" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Ajouter un moyen de paiement" } } } },
+    "Cards are sample data. Real payments arrive with the live marketplace." : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Las tarjetas son datos de ejemplo. Los pagos reales llegarán con el mercado en vivo." } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Les cartes sont des exemples. Les paiements réels arriveront avec la place de marché en direct." } } } },
+    "Expires %@" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Vence %@" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Expire le %@" } } } },
+    "Default" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Predeterminada" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Par défaut" } } } },
+    "Special offer" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Oferta especial" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Offre spéciale" } } } },
+    "SXM Rides will pick you up today at 2:30 PM." : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "SXM Rides te recogerá hoy a las 2:30 PM." } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "SXM Rides viendra vous chercher aujourd'hui à 14h30." } } } },
+    "20% off your next cleaning with Sparkle Squad this week." : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "20% de descuento en tu próxima limpieza con Sparkle Squad esta semana." } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "20 % de remise sur votre prochain nettoyage avec Sparkle Squad cette semaine." } } } },
+    "Home Address" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Casa" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Domicile" } } } },
+    "Work Address" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Trabajo" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Travail" } } } },
+    "Other Address" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Otro" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Autre" } } } },
+    "Frequently Asked" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Preguntas Frecuentes" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Questions fréquentes" } } } },
+    "How do I book a provider?" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "¿Cómo reservo un proveedor?" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Comment réserver un prestataire ?" } } } },
+    "How do I become a provider?" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "¿Cómo me convierto en proveedor?" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Comment devenir prestataire ?" } } } },
+    "What does the $25 signup fee cover?" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "¿Qué cubre la cuota de registro de $25?" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Que couvrent les frais d'inscription de 25 $ ?" } } } },
+    "How do I delete my account and data?" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "¿Cómo elimino mi cuenta y mis datos?" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Comment supprimer mon compte et mes données ?" } } } },
+    "Email us at %@" : { "localizations" : {
+      "es" : { "stringUnit" : { "state" : "translated", "value" : "Escríbenos a %@" } },
+      "fr" : { "stringUnit" : { "state" : "translated", "value" : "Écrivez-nous à %@" } } } }
+  }
+}
