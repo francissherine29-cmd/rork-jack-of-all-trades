@@ -14,6 +14,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
@@ -21,6 +22,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import com.rork.jackofalltrades.R
 import com.rork.jackofalltrades.ui.screens.BookingsScreen
 import com.rork.jackofalltrades.ui.screens.CategoryScreen
 import com.rork.jackofalltrades.ui.screens.HomeScreen
@@ -43,12 +45,12 @@ object Routes {
     fun provider(providerId: String) = "provider/$providerId"
 }
 
-private data class Tab(val route: String, val label: String, val icon: ImageVector)
+private data class Tab(val route: String, val label: Int, val icon: ImageVector)
 
 private val tabs = listOf(
-    Tab(Routes.HOME, "Home", Icons.Outlined.Home),
-    Tab(Routes.BOOKINGS, "Bookings", Icons.Outlined.CalendarMonth),
-    Tab(Routes.PROFILE, "Profile", Icons.Outlined.Person),
+    Tab(Routes.HOME, R.string.home, Icons.Outlined.Home),
+    Tab(Routes.BOOKINGS, R.string.bookings, Icons.Outlined.CalendarMonth),
+    Tab(Routes.PROFILE, R.string.profile, Icons.Outlined.Person),
 )
 
 @Composable
@@ -101,8 +103,8 @@ private fun BottomBar(navController: NavHostController, currentRoute: String?) {
                         restoreState = true
                     }
                 },
-                icon = { Icon(tab.icon, contentDescription = tab.label) },
-                label = { Text(tab.label) },
+                icon = { Icon(tab.icon, contentDescription = stringResource(tab.label)) },
+                label = { Text(stringResource(tab.label)) },
                 colors = NavigationBarItemDefaults.colors(
                     selectedIconColor = Cyan,
                     selectedTextColor = Cyan,

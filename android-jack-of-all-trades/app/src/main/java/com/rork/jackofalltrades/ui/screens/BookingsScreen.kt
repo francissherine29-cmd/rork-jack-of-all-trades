@@ -36,10 +36,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.rork.jackofalltrades.R
 import com.rork.jackofalltrades.data.Booking
 import com.rork.jackofalltrades.data.BookingStatus
 import com.rork.jackofalltrades.data.BookingsStore
@@ -77,7 +79,7 @@ fun BookingsScreen() {
                 .padding(horizontal = 20.dp, vertical = 20.dp)
         ) {
             Text(
-                "My Bookings",
+                stringResource(R.string.my_bookings),
                 fontSize = 24.sp,
                 fontWeight = FontWeight.ExtraBold,
                 color = Color.White,
@@ -92,7 +94,7 @@ fun BookingsScreen() {
                 ) {
                     Icon(Icons.Outlined.WifiOff, contentDescription = null, tint = Color(0xFFDC2626), modifier = Modifier.size(12.dp))
                     Spacer(Modifier.width(4.dp))
-                    Text("Offline", fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = Color(0xFFDC2626))
+                    Text(stringResource(R.string.offline), fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = Color(0xFFDC2626))
                 }
             }
         }
@@ -103,8 +105,8 @@ fun BookingsScreen() {
                 .fillMaxWidth()
                 .background(Color.White)
         ) {
-            TabItem("Upcoming", activeTab == "upcoming", Modifier.weight(1f)) { activeTab = "upcoming" }
-            TabItem("Completed", activeTab == "completed", Modifier.weight(1f)) { activeTab = "completed" }
+            TabItem(stringResource(R.string.upcoming), activeTab == "upcoming", Modifier.weight(1f)) { activeTab = "upcoming" }
+            TabItem(stringResource(R.string.completed), activeTab == "completed", Modifier.weight(1f)) { activeTab = "completed" }
         }
 
         // Content
@@ -130,11 +132,17 @@ fun BookingsScreen() {
                         Icon(Icons.Outlined.CalendarMonth, contentDescription = null, tint = Color(0xFF94A3B8), modifier = Modifier.size(40.dp))
                     }
                     Spacer(Modifier.height(16.dp))
-                    Text("No ${activeTab} bookings", fontSize = 18.sp, fontWeight = FontWeight.Bold, color = TextDark)
+                    Text(
+                        if (activeTab == "upcoming") stringResource(R.string.no_upcoming_bookings)
+                        else stringResource(R.string.no_completed_bookings),
+                        fontSize = 18.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = TextDark,
+                    )
                     Spacer(Modifier.height(8.dp))
                     Text(
-                        if (activeTab == "upcoming") "Book a service to get started!"
-                        else "Your completed bookings will appear here",
+                        if (activeTab == "upcoming") stringResource(R.string.book_a_service_from_the_home_tab_and_it_will_show_up_here)
+                        else stringResource(R.string.finished_bookings_will_appear_here),
                         fontSize = 14.sp,
                         color = TextMuted,
                     )
@@ -191,7 +199,7 @@ private fun BookingCard(booking: Booking) {
                 ) {
                     Icon(Icons.Outlined.WifiOff, contentDescription = null, tint = Color(0xFFD97706), modifier = Modifier.size(10.dp))
                     Spacer(Modifier.width(4.dp))
-                    Text("Pending sync", fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = Color(0xFFD97706))
+                    Text(stringResource(R.string.pending_sync), fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = Color(0xFFD97706))
                 }
                 Spacer(Modifier.height(8.dp))
             }
@@ -228,7 +236,7 @@ private fun BookingCard(booking: Booking) {
                 Text(booking.price, fontSize = 18.sp, fontWeight = FontWeight.ExtraBold, color = Cyan, modifier = Modifier.weight(1f))
                 if (booking.status == BookingStatus.UPCOMING || booking.status == BookingStatus.CONFIRMED) {
                     TextButton(onClick = { BookingsStore.cancelBooking(booking.id) }) {
-                        Text("Cancel", fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = Color(0xFFDC2626))
+                        Text(stringResource(R.string.cancel), fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = Color(0xFFDC2626))
                     }
                 }
             }
@@ -254,7 +262,14 @@ private fun StatusBadge(status: BookingStatus) {
         BookingStatus.CANCELLED -> Color(0xFFFEE2E2) to Color(0xFFDC2626)
     }
     Text(
-        status.label,
+        stringResource(
+            when (status) {
+                BookingStatus.UPCOMING -> R.string.upcoming
+                BookingStatus.CONFIRMED -> R.string.confirmed
+                BookingStatus.COMPLETED -> R.string.completed
+                BookingStatus.CANCELLED -> R.string.cancelled
+            }
+        ),
         fontSize = 12.sp,
         fontWeight = FontWeight.SemiBold,
         color = fg,

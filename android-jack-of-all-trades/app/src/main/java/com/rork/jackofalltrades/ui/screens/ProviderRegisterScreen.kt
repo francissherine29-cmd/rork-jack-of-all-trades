@@ -49,14 +49,17 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
+import com.rork.jackofalltrades.R
 import com.rork.jackofalltrades.data.IdType
 import com.rork.jackofalltrades.data.MockData
 import com.rork.jackofalltrades.data.ProviderApplication
 import com.rork.jackofalltrades.data.ProviderStore
+import com.rork.jackofalltrades.ui.categoryName
 import com.rork.jackofalltrades.ui.parseHex
 import com.rork.jackofalltrades.ui.theme.Cyan
 import com.rork.jackofalltrades.ui.theme.TextDark
@@ -109,14 +112,14 @@ fun ProviderRegisterScreen(navController: NavController) {
                 Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = "Back", tint = Color.White)
             }
             Text(
-                "Become a Provider",
+                stringResource(R.string.become_a_provider),
                 fontSize = 18.sp,
                 fontWeight = FontWeight.Bold,
                 color = Color.White,
                 modifier = Modifier.weight(1f),
             )
             Text(
-                "Step $step of 4",
+                stringResource(R.string.step_arg_d_of_4, step),
                 fontSize = 13.sp,
                 color = Color.White.copy(alpha = 0.85f),
                 modifier = Modifier.padding(end = 16.dp),
@@ -167,7 +170,8 @@ fun ProviderRegisterScreen(navController: NavController) {
                     .height(52.dp),
             ) {
                 Text(
-                    if (step < 4) "Continue" else "Pay $$SIGNUP_FEE_USD & Submit",
+                    if (step < 4) stringResource(R.string.continue_)
+                    else stringResource(R.string.pay_arg_d_submit, SIGNUP_FEE_USD),
                     fontSize = 16.sp,
                     fontWeight = FontWeight.Bold,
                 )
@@ -179,11 +183,13 @@ fun ProviderRegisterScreen(navController: NavController) {
     if (showSuccess) {
         AlertDialog(
             onDismissRequest = {},
-            title = { Text("Application Submitted", fontWeight = FontWeight.Bold) },
+            title = { Text(stringResource(R.string.application_submitted), fontWeight = FontWeight.Bold) },
             text = {
                 Text(
-                    "Thanks for applying! Your application and $$SIGNUP_FEE_USD signup fee have been received. " +
-                        "We'll review your verification documents and notify you once approved.",
+                    stringResource(
+                        R.string.thanks_for_applying_your_application_and_arg_d_signup_fee_have_been_received_we_ll_review_your_verification_documents_and_notify_you_once_approved,
+                        SIGNUP_FEE_USD,
+                    )
                 )
             },
             confirmButton = {
@@ -191,7 +197,7 @@ fun ProviderRegisterScreen(navController: NavController) {
                     showSuccess = false
                     navController.popBackStack()
                 }) {
-                    Text("Done", color = Cyan, fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.done), color = Cyan, fontWeight = FontWeight.Bold)
                 }
             },
         )
@@ -217,7 +223,7 @@ private fun StepCard(title: String, content: @Composable () -> Unit) {
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun BusinessInfoStep(form: ProviderApplication, onChange: (ProviderApplication) -> Unit) {
-    StepCard(title = "Business Information") {
+    StepCard(title = stringResource(R.string.business_information)) {
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             // Fee badge so providers know upfront
             Row(
@@ -228,7 +234,7 @@ private fun BusinessInfoStep(form: ProviderApplication, onChange: (ProviderAppli
                     .padding(12.dp)
             ) {
                 Text(
-                    "Annual $$SIGNUP_FEE_USD USD signup fee required at the end of this application.",
+                    stringResource(R.string.annual_arg_d_usd_signup_fee_required_at_the_end_of_this_application, SIGNUP_FEE_USD),
                     fontSize = 13.sp,
                     fontWeight = FontWeight.Medium,
                     color = Color(0xFF92400E),
@@ -238,21 +244,21 @@ private fun BusinessInfoStep(form: ProviderApplication, onChange: (ProviderAppli
             OutlinedTextField(
                 value = form.businessName,
                 onValueChange = { onChange(form.copy(businessName = it)) },
-                label = { Text("Business name") },
+                label = { Text(stringResource(R.string.business_name)) },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
             )
-            Text("Service category", fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = TextDark)
+            Text(stringResource(R.string.service_category), fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = TextDark)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 MockData.categories.forEach { category ->
                     SelectableChip(
-                        label = category.name,
+                        label = categoryName(category.id),
                         selected = form.category == category.id,
                         selectedColor = parseHex(category.color),
                     ) { onChange(form.copy(category = category.id)) }
                 }
             }
-            Text("Primary area", fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = TextDark)
+            Text(stringResource(R.string.primary_area), fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = TextDark)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 MockData.areas.forEach { area ->
                     SelectableChip(
@@ -265,21 +271,21 @@ private fun BusinessInfoStep(form: ProviderApplication, onChange: (ProviderAppli
             OutlinedTextField(
                 value = form.phone,
                 onValueChange = { onChange(form.copy(phone = it)) },
-                label = { Text("Phone number") },
+                label = { Text(stringResource(R.string.phone_number)) },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
             )
             OutlinedTextField(
                 value = form.email,
                 onValueChange = { onChange(form.copy(email = it)) },
-                label = { Text("Email address") },
+                label = { Text(stringResource(R.string.email_address)) },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
             )
             OutlinedTextField(
                 value = form.description,
                 onValueChange = { onChange(form.copy(description = it)) },
-                label = { Text("Describe your services") },
+                label = { Text(stringResource(R.string.describe_your_services)) },
                 minLines = 3,
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -295,29 +301,29 @@ private fun DocumentsStep(
     onPickLicense: () -> Unit,
     onIdTypeChange: (IdType) -> Unit,
 ) {
-    StepCard(title = "Verify Your Identity") {
+    StepCard(title = stringResource(R.string.verify_your_identity)) {
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Text(
-                "Upload clear photos of each document. Applications are reviewed within 2 business days.",
+                stringResource(R.string.upload_clear_photos_of_each_document_applications_are_reviewed_within_2_business_days),
                 fontSize = 13.sp,
                 color = TextMuted,
             )
             DocumentSlot(
                 icon = Icons.Outlined.Face,
-                label = "Profile photo",
+                label = stringResource(R.string.profile_photo),
                 attached = form.photoAttached,
                 onClick = onPickPhoto,
             )
-            Text("ID type", fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = TextDark)
+            Text(stringResource(R.string.id_type), fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = TextDark)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 SelectableChip(
-                    label = "ID Card",
+                    label = stringResource(R.string.id_card),
                     selected = form.idType == IdType.ID_CARD,
                     selectedColor = Cyan,
                     modifier = Modifier.weight(1f),
                 ) { onIdTypeChange(IdType.ID_CARD) }
                 SelectableChip(
-                    label = "Passport",
+                    label = stringResource(R.string.passport),
                     selected = form.idType == IdType.PASSPORT,
                     selectedColor = Cyan,
                     modifier = Modifier.weight(1f),
@@ -325,13 +331,13 @@ private fun DocumentsStep(
             }
             DocumentSlot(
                 icon = Icons.Outlined.Badge,
-                label = if (form.idType == IdType.ID_CARD) "ID card" else "Passport",
+                label = if (form.idType == IdType.ID_CARD) stringResource(R.string.id_card_2) else stringResource(R.string.passport),
                 attached = form.idAttached,
                 onClick = onPickId,
             )
             DocumentSlot(
                 icon = Icons.Outlined.Work,
-                label = "Business license / work permit",
+                label = stringResource(R.string.business_license_work_permit),
                 attached = form.licenseAttached,
                 onClick = onPickLicense,
             )
@@ -365,7 +371,7 @@ private fun DocumentSlot(icon: androidx.compose.ui.graphics.vector.ImageVector, 
         )
         Spacer(Modifier.width(12.dp))
         Text(
-            if (attached) "$label • attached" else label,
+            if (attached) stringResource(R.string.arg_s_attached, label) else label,
             fontSize = 14.sp,
             fontWeight = FontWeight.Medium,
             color = if (attached) Color(0xFF15803D) else TextDark,
@@ -379,24 +385,24 @@ private fun DocumentSlot(icon: androidx.compose.ui.graphics.vector.ImageVector, 
 
 @Composable
 private fun PaymentStep(form: ProviderApplication, onChange: (ProviderApplication) -> Unit) {
-    StepCard(title = "Payment Method") {
+    StepCard(title = stringResource(R.string.payment_method)) {
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Text(
-                "Your card will be charged the $$SIGNUP_FEE_USD signup fee when you submit your application.",
+                stringResource(R.string.your_card_will_be_charged_the_arg_d_signup_fee_when_you_submit_your_application, SIGNUP_FEE_USD),
                 fontSize = 13.sp,
                 color = TextMuted,
             )
             OutlinedTextField(
                 value = form.cardName,
                 onValueChange = { onChange(form.copy(cardName = it)) },
-                label = { Text("Cardholder name") },
+                label = { Text(stringResource(R.string.cardholder_name)) },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
             )
             OutlinedTextField(
                 value = form.cardNumber,
                 onValueChange = { onChange(form.copy(cardNumber = it)) },
-                label = { Text("Card number") },
+                label = { Text(stringResource(R.string.card_number)) },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -441,16 +447,14 @@ private fun FeeStep() {
                 color = Cyan,
             )
             Text(
-                "Annual Provider Signup Fee",
+                stringResource(R.string.annual_provider_signup_fee),
                 fontSize = 16.sp,
                 fontWeight = FontWeight.Bold,
                 color = TextDark,
             )
             Spacer(Modifier.height(12.dp))
             Text(
-                "This fee keeps the marketplace trusted and verified. It covers identity checks, " +
-                    "document review, and your listing for one full year. You'll be charged when you tap " +
-                    "\"Pay & Submit\" below.",
+                stringResource(R.string.this_fee_keeps_the_marketplace_trusted_and_verified_it_covers_identity_checks_document_review_and_your_listing_for_one_full_year_you_ll_be_charged_when_you_tap_pay_submit_below),
                 fontSize = 14.sp,
                 color = TextMuted,
                 lineHeight = 20.sp,

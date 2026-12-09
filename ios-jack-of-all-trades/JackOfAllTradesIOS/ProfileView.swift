@@ -8,11 +8,13 @@ enum Contact {
         var parts = URLComponents()
         parts.scheme = "mailto"
         parts.path = deletionEmail
-        var items = [URLQueryItem(name: "subject", value: "Account & Data Deletion Request")]
+        var items = [URLQueryItem(name: "subject", value: String(localized: "Account & Data Deletion Request"))]
         if withBody {
-            items.append(URLQueryItem(name: "body", value:
-                "Hello,\n\nI would like to request the permanent deletion of my account and all associated data.\n\n" +
-                "Account email: john.doe@email.com\nName: John Doe\n\nThank you."))
+            items.append(URLQueryItem(name: "body", value: String(
+                format: String(localized: "Hello,\n\nI would like to request the permanent deletion of my account and all associated data.\n\nAccount email: %@\nName: %@\n\nThank you."),
+                "john.doe@email.com",
+                "John Doe"
+            )))
         }
         parts.queryItems = items
         return parts.url

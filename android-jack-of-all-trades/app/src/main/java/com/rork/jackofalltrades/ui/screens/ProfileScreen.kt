@@ -4,6 +4,7 @@ import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -27,6 +28,8 @@ import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.ChevronRight
 import androidx.compose.material.icons.outlined.CreditCard
 import androidx.compose.material.icons.outlined.DeleteOutline
+import androidx.compose.material.icons.outlined.Check
+import androidx.compose.material.icons.outlined.Public
 import androidx.compose.material.icons.outlined.HelpOutline
 import androidx.compose.material.icons.outlined.HourglassTop
 import androidx.compose.material.icons.outlined.Place
@@ -37,24 +40,32 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
+import com.rork.jackofalltrades.R
 import com.rork.jackofalltrades.data.ApplicationStatus
 import com.rork.jackofalltrades.data.ProviderStore
+import com.rork.jackofalltrades.ui.Language
 import com.rork.jackofalltrades.ui.navigation.Routes
 import com.rork.jackofalltrades.ui.theme.Cyan
 import com.rork.jackofalltrades.ui.theme.DangerRed
@@ -68,6 +79,7 @@ private val deletionEmail = "privacy@jumpstartsxm.com"
 fun ProfileScreen(navController: NavController) {
     val application by ProviderStore.application.collectAsStateWithLifecycle()
     val context = LocalContext.current
+    var showLanguageMenu by remember { mutableStateOf(false) }
 
     Column(
         modifier = Modifier
@@ -84,7 +96,7 @@ fun ProfileScreen(navController: NavController) {
                 .statusBarsPadding()
                 .padding(vertical = 24.dp)
         ) {
-            Text("Profile", fontSize = 20.sp, fontWeight = FontWeight.Bold, color = Color.White)
+            Text(stringResource(R.string.profile), fontSize = 20.sp, fontWeight = FontWeight.Bold, color = Color.White)
         }
 
         // Profile card
@@ -117,7 +129,7 @@ fun ProfileScreen(navController: NavController) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(Icons.Outlined.Star, contentDescription = null, tint = Color(0xFFF59E0B), modifier = Modifier.size(12.dp))
                         Spacer(Modifier.width(6.dp))
-                        Text("Member since March 2026", fontSize = 12.sp, color = TextMuted, fontWeight = FontWeight.Medium)
+                        Text(stringResource(R.string.member_since_march_2026), fontSize = 12.sp, color = TextMuted, fontWeight = FontWeight.Medium)
                     }
                 }
             }
@@ -128,19 +140,20 @@ fun ProfileScreen(navController: NavController) {
             when {
                 application != null && application!!.status == ApplicationStatus.APPROVED -> {
                     ProviderCard(
-                        title = "Provider Account",
-                        statusText = "Approved",
+                        title = stringResource(R.string.provider_account),
+                        statusText = stringResource(R.string.approved),
                         statusColor = SuccessGreen,
                         showAvailability = true,
+                        approved = true,
                     )
                 }
                 application != null && application!!.status == ApplicationStatus.PENDING -> {
                     ProviderCard(
-                        title = "Provider Account",
-                        statusText = "Pending Review",
+                        title = stringResource(R.string.provider_account),
+                        statusText = stringResource(R.string.pending_review),
                         statusColor = Color(0xFFF59E0B),
                         showAvailability = false,
-                        note = "Your application is under review. We'll notify you once approved.",
+                        note = stringResource(R.string.your_application_is_under_review_we_ll_notify_you_once_approved),
                     )
                 }
                 else -> {
@@ -168,8 +181,8 @@ fun ProfileScreen(navController: NavController) {
                             }
                             Spacer(Modifier.width(12.dp))
                             Column(Modifier.weight(1f)) {
-                                Text("Become a Provider", fontSize = 16.sp, fontWeight = FontWeight.Bold, color = TextDark)
-                                Text("Offer your services and earn money", fontSize = 13.sp, color = TextMuted)
+                                Text(stringResource(R.string.become_a_provider), fontSize = 16.sp, fontWeight = FontWeight.Bold, color = TextDark)
+                                Text(stringResource(R.string.offer_your_services_and_earn_money), fontSize = 13.sp, color = TextMuted)
                             }
                             Icon(Icons.Outlined.ChevronRight, contentDescription = null, tint = Cyan)
                         }
@@ -189,15 +202,80 @@ fun ProfileScreen(navController: NavController) {
                     .padding(horizontal = 16.dp),
             ) {
                 Row(modifier = Modifier.padding(vertical = 20.dp)) {
-                    Stat("12", "Bookings", Modifier.weight(1f))
+                    Stat("12", stringResource(R.string.bookings), Modifier.weight(1f))
                     StatDivider()
-                    Stat("4.9", "Rating", Modifier.weight(1f))
+                    Stat("4.9", stringResource(R.string.rating), Modifier.weight(1f))
                     StatDivider()
-                    Stat("3", "Favorites", Modifier.weight(1f))
+                    Stat("3", stringResource(R.string.favorites), Modifier.weight(1f))
                 }
             }
 
             Spacer(Modifier.height(20.dp))
+
+            // Language
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp)
+            ) {
+                Card(
+                    onClick = { showLanguageMenu = true },
+                    shape = RoundedCornerShape(16.dp),
+                    colors = CardDefaults.cardColors(containerColor = Color.White),
+                    elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier.padding(16.dp)
+                    ) {
+                        Box(
+                            contentAlignment = Alignment.Center,
+                            modifier = Modifier
+                                .size(36.dp)
+                                .background(Color(0xFFF0FDFA), RoundedCornerShape(10.dp))
+                        ) {
+                            Icon(Icons.Outlined.Public, contentDescription = null, tint = Cyan, modifier = Modifier.size(20.dp))
+                        }
+                        Spacer(Modifier.width(12.dp))
+                        Text(
+                            stringResource(R.string.language),
+                            fontSize = 15.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            color = TextDark,
+                            modifier = Modifier.weight(1f),
+                        )
+                        Text(
+                            Language.options.firstOrNull { it.first == Language.current }?.second.orEmpty(),
+                            fontSize = 14.sp,
+                            color = TextMuted,
+                        )
+                        Spacer(Modifier.width(4.dp))
+                        Icon(Icons.Outlined.ChevronRight, contentDescription = null, tint = Color(0xFF94A3B8))
+                    }
+                }
+                DropdownMenu(
+                    expanded = showLanguageMenu,
+                    onDismissRequest = { showLanguageMenu = false },
+                ) {
+                    Language.options.forEach { (code, name) ->
+                        DropdownMenuItem(
+                            text = { Text(name) },
+                            trailingIcon = {
+                                if (code == Language.current) {
+                                    Icon(Icons.Outlined.Check, contentDescription = null, tint = Cyan)
+                                }
+                            },
+                            onClick = {
+                                Language.set(code)
+                                showLanguageMenu = false
+                            },
+                        )
+                    }
+                }
+            }
+
+            Spacer(Modifier.height(16.dp))
 
             // Menu
             Card(
@@ -209,14 +287,14 @@ fun ProfileScreen(navController: NavController) {
                     .padding(horizontal = 16.dp),
             ) {
                 Column {
-                    MenuItem(Icons.Outlined.Work, "Saved Services", badge = "3")
-                    MenuItem(Icons.Outlined.CreditCard, "Payment Methods")
-                    MenuItem(Icons.Outlined.Notifications, "Notifications", badge = "2")
-                    MenuItem(Icons.Outlined.Place, "Saved Addresses")
-                    MenuItem(Icons.Outlined.Shield, "Security & Privacy") {
+                    MenuItem(Icons.Outlined.Work, stringResource(R.string.saved_services), badge = "3")
+                    MenuItem(Icons.Outlined.CreditCard, stringResource(R.string.payment_methods))
+                    MenuItem(Icons.Outlined.Notifications, stringResource(R.string.notifications), badge = "2")
+                    MenuItem(Icons.Outlined.Place, stringResource(R.string.saved_addresses))
+                    MenuItem(Icons.Outlined.Shield, stringResource(R.string.security_privacy)) {
                         navController.navigate(Routes.PRIVACY)
                     }
-                    MenuItem(Icons.Outlined.HelpOutline, "Help & Support")
+                    MenuItem(Icons.Outlined.HelpOutline, stringResource(R.string.help_support))
                 }
             }
 
@@ -242,7 +320,7 @@ fun ProfileScreen(navController: NavController) {
                 ) {
                     Icon(Icons.Outlined.DeleteOutline, contentDescription = null, tint = TextMuted, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(8.dp))
-                    Text("Request Account & Data Deletion", fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = Color(0xFF475569))
+                    Text(stringResource(R.string.request_account_data_deletion), fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = Color(0xFF475569))
                 }
             }
 
@@ -261,7 +339,7 @@ fun ProfileScreen(navController: NavController) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(Icons.Outlined.Logout, contentDescription = null, tint = Color(0xFFDC2626), modifier = Modifier.size(20.dp))
                     Spacer(Modifier.width(8.dp))
-                    Text("Log Out", fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = Color(0xFFDC2626))
+                    Text(stringResource(R.string.log_out), fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = Color(0xFFDC2626))
                 }
             }
 
@@ -281,10 +359,13 @@ fun ProfileScreen(navController: NavController) {
 
 /** Opens the mail app with a prefilled account/data deletion request. */
 private fun openDeletionEmail(context: android.content.Context) {
-    val subject = Uri.encode("Account & Data Deletion Request")
+    val subject = Uri.encode(context.getString(R.string.account_data_deletion_request))
     val body = Uri.encode(
-        "Hello,\n\nI would like to request the permanent deletion of my account and all associated data.\n\n" +
-            "Account email: john.doe@email.com\nName: John Doe\n\nThank you."
+        context.getString(
+            R.string.hello_i_would_like_to_request_the_permanent_deletion_of_my_account_and_all_associated_data_account_email_arg_s_name_arg_s_thank_you,
+            "john.doe@email.com",
+            "John Doe",
+        )
     )
     runCatching {
         context.startActivity(
@@ -293,7 +374,7 @@ private fun openDeletionEmail(context: android.content.Context) {
     }.onFailure {
         android.widget.Toast.makeText(
             context,
-            "Please email $deletionEmail to request account deletion.",
+            context.getString(R.string.please_email_arg_s_to_request_account_deletion, deletionEmail),
             android.widget.Toast.LENGTH_LONG,
         ).show()
     }
@@ -306,6 +387,7 @@ private fun ProviderCard(
     statusColor: Color,
     showAvailability: Boolean,
     note: String? = null,
+    approved: Boolean = false,
 ) {
     val application = ProviderStore.application.value
     Card(
@@ -332,7 +414,7 @@ private fun ProviderCard(
                     Spacer(Modifier.height(6.dp))
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(
-                            if (statusText == "Approved") Icons.Outlined.CheckCircle else Icons.Outlined.HourglassTop,
+                            if (approved) Icons.Outlined.CheckCircle else Icons.Outlined.HourglassTop,
                             contentDescription = null,
                             tint = statusColor,
                             modifier = Modifier.size(12.dp),
@@ -348,7 +430,7 @@ private fun ProviderCard(
                     verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Text("Available for bookings", fontSize = 14.sp, fontWeight = FontWeight.Medium, color = Color(0xFF334155), modifier = Modifier.weight(1f))
+                    Text(stringResource(R.string.available_for_bookings), fontSize = 14.sp, fontWeight = FontWeight.Medium, color = Color(0xFF334155), modifier = Modifier.weight(1f))
                     Switch(
                         checked = application.isAvailable,
                         onCheckedChange = { ProviderStore.toggleAvailability() },

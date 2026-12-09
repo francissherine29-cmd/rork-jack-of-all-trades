@@ -44,14 +44,19 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
+import com.rork.jackofalltrades.R
 import com.rork.jackofalltrades.data.MockData
 import com.rork.jackofalltrades.data.ServiceProvider
 import com.rork.jackofalltrades.network.NetworkMonitor
+import com.rork.jackofalltrades.ui.arrivalTimeName
+import com.rork.jackofalltrades.ui.categoryDescription
+import com.rork.jackofalltrades.ui.categoryName
 import com.rork.jackofalltrades.ui.iconFor
 import com.rork.jackofalltrades.ui.navigation.Routes
 import com.rork.jackofalltrades.ui.parseHex
@@ -67,7 +72,7 @@ fun CategoryScreen(categoryId: String, navController: NavController) {
     var selectedTime by remember { mutableStateOf("") }
 
     if (category == null) {
-        Box(Modifier.fillMaxSize()) { Text("Category not found", Modifier.padding(16.dp)) }
+        Box(Modifier.fillMaxSize()) { Text(stringResource(R.string.category_not_found), Modifier.padding(16.dp)) }
         return
     }
 
@@ -91,7 +96,7 @@ fun CategoryScreen(categoryId: String, navController: NavController) {
                 .padding(bottom = 32.dp)
         ) {
             IconButton(onClick = { navController.popBackStack() }) {
-                Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = "Back", tint = Color.White)
+                Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back), tint = Color.White)
             }
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
@@ -105,13 +110,13 @@ fun CategoryScreen(categoryId: String, navController: NavController) {
                         .size(80.dp)
                         .background(Color.White.copy(alpha = 0.2f), CircleShape)
                 ) {
-                    Icon(iconFor(category.icon), contentDescription = category.name, tint = Color.White, modifier = Modifier.size(40.dp))
+                    Icon(iconFor(category.icon), contentDescription = categoryName(category.id), tint = Color.White, modifier = Modifier.size(40.dp))
                 }
                 Spacer(Modifier.height(16.dp))
-                Text(category.name, fontSize = 28.sp, fontWeight = FontWeight.ExtraBold, color = Color.White)
+                Text(categoryName(category.id), fontSize = 28.sp, fontWeight = FontWeight.ExtraBold, color = Color.White)
                 Spacer(Modifier.height(8.dp))
                 Text(
-                    category.description,
+                    categoryDescription(category.id),
                     fontSize = 15.sp,
                     color = Color.White.copy(alpha = 0.85f),
                 )
@@ -128,11 +133,11 @@ fun CategoryScreen(categoryId: String, navController: NavController) {
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(horizontal = 16.dp)) {
                 Icon(Icons.Outlined.Place, contentDescription = null, tint = accent, modifier = Modifier.size(18.dp))
                 Spacer(Modifier.width(8.dp))
-                Text("Filter by Area", fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = TextDark)
+                Text(stringResource(R.string.filter_by_area), fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = TextDark)
             }
             Spacer(Modifier.height(10.dp))
             LazyRow(contentPadding = PaddingValues(horizontal = 16.dp)) {
-                item { Chip("All Areas", selectedArea.isEmpty(), accent) { selectedArea = "" } }
+                item { Chip(stringResource(R.string.all_areas), selectedArea.isEmpty(), accent) { selectedArea = "" } }
                 items(MockData.areas) { area ->
                     Chip(area.name, selectedArea == area.id, accent) { selectedArea = area.id }
                 }
@@ -141,20 +146,21 @@ fun CategoryScreen(categoryId: String, navController: NavController) {
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(horizontal = 16.dp)) {
                 Icon(Icons.Outlined.Schedule, contentDescription = null, tint = accent, modifier = Modifier.size(18.dp))
                 Spacer(Modifier.width(8.dp))
-                Text("Response Time", fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = TextDark)
+                Text(stringResource(R.string.response_time), fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = TextDark)
             }
             Spacer(Modifier.height(10.dp))
             LazyRow(contentPadding = PaddingValues(horizontal = 16.dp)) {
-                item { Chip("Any Time", selectedTime.isEmpty(), accent) { selectedTime = "" } }
+                item { Chip(stringResource(R.string.any_time), selectedTime.isEmpty(), accent) { selectedTime = "" } }
                 items(MockData.arrivalTimes) { time ->
-                    Chip(time.name, selectedTime == time.id, accent) { selectedTime = time.id }
+                    Chip(arrivalTimeName(time.id), selectedTime == time.id, accent) { selectedTime = time.id }
                 }
             }
         }
 
         // Results
         Text(
-            "${providers.size} ${if (providers.size == 1) "provider" else "providers"} available",
+            if (providers.size == 1) stringResource(R.string.s_1_provider_available)
+            else stringResource(R.string.arg_d_providers_available, providers.size),
             fontSize = 14.sp,
             fontWeight = FontWeight.SemiBold,
             color = TextMuted,
@@ -168,10 +174,10 @@ fun CategoryScreen(categoryId: String, navController: NavController) {
                     .fillMaxWidth()
                     .padding(vertical = 60.dp)
             ) {
-                Text("No providers found", fontSize = 18.sp, fontWeight = FontWeight.Bold, color = TextDark)
+                Text(stringResource(R.string.no_providers_found), fontSize = 18.sp, fontWeight = FontWeight.Bold, color = TextDark)
                 Spacer(Modifier.height(8.dp))
                 Text(
-                    "Try adjusting your filters or check back later",
+                    stringResource(R.string.try_adjusting_your_filters_or_check_back_later),
                     fontSize = 14.sp,
                     color = TextMuted,
                 )
@@ -243,7 +249,7 @@ private fun ProviderCard(provider: ServiceProvider, accent: Color, onClick: () -
                         if (provider.isAvailable) {
                             Spacer(Modifier.width(8.dp))
                             Text(
-                                "Available",
+                                stringResource(R.string.available),
                                 fontSize = 10.sp,
                                 fontWeight = FontWeight.SemiBold,
                                 color = Color(0xFF16A34A),
@@ -259,10 +265,10 @@ private fun ProviderCard(provider: ServiceProvider, accent: Color, onClick: () -
                         Spacer(Modifier.width(4.dp))
                         Text("${provider.rating}", fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = TextDark)
                         Spacer(Modifier.width(6.dp))
-                        Text("(${provider.reviews} reviews)", fontSize = 13.sp, color = TextMuted)
+                        Text(stringResource(R.string.arg_d_reviews, provider.reviews), fontSize = 13.sp, color = TextMuted)
                     }
                     Spacer(Modifier.height(2.dp))
-                    Text("Typically responds in ${provider.responseTime}", fontSize = 12.sp, color = TextMuted)
+                    Text(stringResource(R.string.typically_responds_in_arg_s, provider.responseTime), fontSize = 12.sp, color = TextMuted)
                 }
                 Icon(Icons.Outlined.ChevronRight, contentDescription = null, tint = Color(0xFF94A3B8))
             }
@@ -295,7 +301,7 @@ private fun ProviderCard(provider: ServiceProvider, accent: Color, onClick: () -
                     colors = ButtonDefaults.buttonColors(containerColor = accent),
                     shape = RoundedCornerShape(10.dp),
                 ) {
-                    Text("Book Now", fontSize = 14.sp, fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.book_now), fontSize = 14.sp, fontWeight = FontWeight.Bold)
                 }
             }
         }

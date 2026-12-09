@@ -17,8 +17,12 @@ import androidx.compose.material.icons.outlined.Restaurant
 import androidx.compose.material.icons.outlined.School
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.Spa
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
+import com.rork.jackofalltrades.data.LocalizedNames
+import com.rork.jackofalltrades.data.MockData
 
 /** Maps a category icon key from the data layer to a Material icon. */
 fun iconFor(key: String): ImageVector = when (key) {
@@ -43,3 +47,20 @@ fun iconFor(key: String): ImageVector = when (key) {
 
 /** Parses a "#RRGGBB" hex string into a Compose [Color]. */
 fun parseHex(hex: String): Color = Color(android.graphics.Color.parseColor(hex))
+
+/** Localized name of a service category id, e.g. "landscaping" -> "Landscaping" / "Paisajismo". */
+@Composable
+fun categoryName(id: String): String =
+    LocalizedNames.categoryNames[id]?.let { stringResource(it) } ?: MockData.categoryById(id)?.name ?: id
+
+/** Localized one-line description of a service category id. */
+@Composable
+fun categoryDescription(id: String): String =
+    LocalizedNames.categoryDescriptions[id]?.let { stringResource(it) }
+        ?: MockData.categoryById(id)?.description.orEmpty()
+
+/** Localized label of an arrival time id, e.g. "asap" -> "ASAP" / "Lo antes posible". */
+@Composable
+fun arrivalTimeName(id: String): String =
+    LocalizedNames.arrivalTimes[id]?.let { stringResource(it) }
+        ?: MockData.arrivalTimes.find { it.id == id }?.name ?: id

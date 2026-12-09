@@ -47,6 +47,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
@@ -56,8 +57,12 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
+import com.rork.jackofalltrades.R
 import com.rork.jackofalltrades.data.MockData
 import com.rork.jackofalltrades.network.NetworkMonitor
+import com.rork.jackofalltrades.ui.arrivalTimeName
+import com.rork.jackofalltrades.ui.categoryDescription
+import com.rork.jackofalltrades.ui.categoryName
 import com.rork.jackofalltrades.ui.iconFor
 import com.rork.jackofalltrades.ui.navigation.Routes
 import com.rork.jackofalltrades.ui.parseHex
@@ -66,6 +71,16 @@ import com.rork.jackofalltrades.ui.theme.Cyan
 import com.rork.jackofalltrades.ui.theme.DangerRed
 import com.rork.jackofalltrades.ui.theme.TextDark
 import com.rork.jackofalltrades.ui.theme.TextMuted
+
+/** Hero search chips: localized label -> term typed into the search index. */
+private val searchSuggestions = listOf(
+    R.string.massage to "Massage",
+    R.string.plumber to "Plumber",
+    R.string.taxi to "Taxi",
+    R.string.nails to "Nails",
+    R.string.mechanic to "Mechanic",
+    R.string.cleaning to "Cleaning",
+)
 
 @Composable
 fun HomeScreen(navController: NavController) {
@@ -143,14 +158,14 @@ private fun HeroSection(isOnline: Boolean, query: String, onQueryChange: (String
                         modifier = Modifier.size(12.dp),
                     )
                     Spacer(Modifier.width(4.dp))
-                    Text("Offline", color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+                    Text(stringResource(R.string.offline), color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
                 }
             }
         }
         Spacer(Modifier.height(4.dp))
         Text(
-            text = if (isOnline) "Your one-stop app for every service in St. Maarten"
-            else "Browsing cached data • Some features limited",
+            text = if (isOnline) stringResource(R.string.your_one_stop_app_for_every_service_in_st_maarten)
+            else stringResource(R.string.browsing_cached_data_some_features_limited),
             color = Color.White.copy(alpha = 0.85f),
             fontSize = 15.sp,
             fontWeight = FontWeight.Medium,
@@ -181,7 +196,7 @@ private fun HeroSection(isOnline: Boolean, query: String, onQueryChange: (String
                     Box {
                         if (query.isEmpty()) {
                             Text(
-                                "What service do you need?",
+                                stringResource(R.string.what_service_do_you_need),
                                 color = Color(0xFF94A3B8),
                                 fontSize = 15.sp,
                                 fontWeight = FontWeight.Medium,
@@ -194,7 +209,7 @@ private fun HeroSection(isOnline: Boolean, query: String, onQueryChange: (String
             if (query.isNotEmpty()) {
                 Icon(
                     Icons.Outlined.Close,
-                    contentDescription = "Clear search",
+                    contentDescription = stringResource(R.string.clear_search),
                     tint = TextMuted,
                     modifier = Modifier
                         .size(20.dp)
@@ -208,15 +223,15 @@ private fun HeroSection(isOnline: Boolean, query: String, onQueryChange: (String
         if (query.isEmpty()) {
             Spacer(Modifier.height(12.dp))
             LazyRow {
-                items(listOf("Massage", "Plumber", "Taxi", "Nails", "Mechanic", "Cleaning")) { s ->
+                items(searchSuggestions) { (labelRes, term) ->
                     Box(
                         modifier = Modifier
                             .padding(end = 8.dp)
                             .background(Color.White.copy(alpha = 0.18f), RoundedCornerShape(16.dp))
-                            .clickable { onQueryChange(s) }
+                            .clickable { onQueryChange(term) }
                             .padding(horizontal = 12.dp, vertical = 6.dp)
                     ) {
-                        Text(s, color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                        Text(stringResource(labelRes), color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
                     }
                 }
             }
@@ -243,11 +258,11 @@ private fun FiltersSection(
         ) {
             Icon(Icons.Outlined.Place, contentDescription = null, tint = Cyan, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(8.dp))
-            Text("Select Area", fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = TextDark)
+            Text(stringResource(R.string.select_area), fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = TextDark)
         }
         Spacer(Modifier.height(10.dp))
         LazyRow(contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 16.dp)) {
-            item { FilterChip(label = "All Areas", selected = selectedArea.isEmpty(), activeColor = Cyan) { onAreaSelected("") } }
+            item { FilterChip(label = stringResource(R.string.all_areas), selected = selectedArea.isEmpty(), activeColor = Cyan) { onAreaSelected("") } }
             items(MockData.areas) { area ->
                 FilterChip(label = area.name, selected = selectedArea == area.id, activeColor = Cyan) {
                     onAreaSelected(area.id)
@@ -261,13 +276,13 @@ private fun FiltersSection(
         ) {
             Icon(Icons.Outlined.Schedule, contentDescription = null, tint = Cyan, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(8.dp))
-            Text("When do you need it?", fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = TextDark)
+            Text(stringResource(R.string.when_do_you_need_it), fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = TextDark)
         }
         Spacer(Modifier.height(10.dp))
         LazyRow(contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 16.dp)) {
-            item { FilterChip(label = "Anytime", selected = selectedTime.isEmpty(), activeColor = Cyan) { onTimeSelected("") } }
+            item { FilterChip(label = stringResource(R.string.anytime), selected = selectedTime.isEmpty(), activeColor = Cyan) { onTimeSelected("") } }
             items(MockData.arrivalTimes) { time ->
-                FilterChip(label = time.name, selected = selectedTime == time.id, activeColor = Cyan) {
+                FilterChip(label = arrivalTimeName(time.id), selected = selectedTime == time.id, activeColor = Cyan) {
                     onTimeSelected(time.id)
                 }
             }
@@ -303,7 +318,7 @@ private fun CategoriesSection(
     navController: NavController,
 ) {
     Column(modifier = Modifier.padding(16.dp)) {
-        SectionHeader(title = "Browse Services", action = "See All")
+        SectionHeader(title = stringResource(R.string.browse_services), action = stringResource(R.string.see_all))
         Spacer(Modifier.height(12.dp))
         MockData.categories.chunked(2).forEach { rowCategories ->
             Row(
@@ -330,16 +345,16 @@ private fun CategoriesSection(
                             ) {
                                 Icon(
                                     iconFor(category.icon),
-                                    contentDescription = category.name,
+                                    contentDescription = categoryName(category.id),
                                     tint = parseHex(category.color),
                                     modifier = Modifier.size(24.dp),
                                 )
                             }
                             Spacer(Modifier.height(12.dp))
-                            Text(category.name, fontSize = 15.sp, fontWeight = FontWeight.Bold, color = TextDark)
+                            Text(categoryName(category.id), fontSize = 15.sp, fontWeight = FontWeight.Bold, color = TextDark)
                             Spacer(Modifier.height(4.dp))
                             Text(
-                                category.description,
+                                categoryDescription(category.id),
                                 fontSize = 12.sp,
                                 color = TextMuted,
                                 maxLines = 1,
@@ -359,7 +374,7 @@ private fun CategoriesSection(
 private fun TopRatedSection(navController: NavController) {
     val featured = MockData.providers.filter { it.rating >= 4.8 }.take(3)
     Column {
-        SectionHeader(title = "Top Rated", action = "View All", modifier = Modifier.padding(horizontal = 16.dp))
+        SectionHeader(title = stringResource(R.string.top_rated), action = stringResource(R.string.view_all), modifier = Modifier.padding(horizontal = 16.dp))
         Spacer(Modifier.height(12.dp))
         LazyRow(contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 16.dp)) {
             items(featured, key = { it.id }) { provider ->
@@ -391,14 +406,14 @@ private fun TopRatedSection(navController: NavController) {
                             Spacer(Modifier.width(4.dp))
                             Text("${provider.rating}", fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = TextDark)
                             Spacer(Modifier.width(4.dp))
-                            Text("(${provider.reviews})", fontSize = 12.sp, color = TextMuted)
+                            Text(stringResource(R.string.arg_d_reviews, provider.reviews), fontSize = 12.sp, color = TextMuted)
                         }
                         Spacer(Modifier.height(4.dp))
                         Text(provider.priceRange, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = Cyan)
                         if (provider.isAvailable) {
                             Spacer(Modifier.height(8.dp))
                             Text(
-                                "Available • ${provider.eta}",
+                                stringResource(R.string.available_arg_s, provider.eta.orEmpty()),
                                 fontSize = 11.sp,
                                 fontWeight = FontWeight.Medium,
                                 color = Cyan,
@@ -412,8 +427,7 @@ private fun TopRatedSection(navController: NavController) {
 }
 
 @Composable
-private fun SearchResults(
-    query: String,
+private fun SearchResults(    query: String,
     navController: NavController,
     onSuggestion: (String) -> Unit,
 ) {
@@ -430,13 +444,13 @@ private fun SearchResults(
             ) {
                 Icon(Icons.Outlined.SearchOff, contentDescription = null, tint = TextMuted, modifier = Modifier.size(40.dp))
                 Spacer(Modifier.height(12.dp))
-                Text("No results for \"$query\"", fontSize = 16.sp, fontWeight = FontWeight.Bold, color = TextDark)
+                Text(stringResource(R.string.no_results_for_arg_s, query), fontSize = 16.sp, fontWeight = FontWeight.Bold, color = TextDark)
                 Spacer(Modifier.height(4.dp))
-                Text("Try a simpler word, like:", fontSize = 14.sp, color = TextMuted)
+                Text(stringResource(R.string.try_a_simpler_word_like), fontSize = 14.sp, color = TextMuted)
                 Spacer(Modifier.height(12.dp))
                 Row {
-                    listOf("Massage", "Taxi", "Cleaning").forEach { s ->
-                        FilterChip(label = s, selected = false, activeColor = Cyan) { onSuggestion(s) }
+                    searchSuggestions.take(3).forEach { (labelRes, term) ->
+                        FilterChip(label = stringResource(labelRes), selected = false, activeColor = Cyan) { onSuggestion(term) }
                     }
                 }
             }
@@ -444,22 +458,22 @@ private fun SearchResults(
         }
 
         if (categories.isNotEmpty()) {
-            Text("Services", fontSize = 18.sp, fontWeight = FontWeight.Bold, color = TextDark)
+            Text(stringResource(R.string.services), fontSize = 18.sp, fontWeight = FontWeight.Bold, color = TextDark)
             Spacer(Modifier.height(10.dp))
             categories.forEach { category ->
                 ResultRow(
                     iconKey = category.icon,
                     color = category.color,
                     bgLight = category.bgLight,
-                    title = category.name,
-                    subtitle = category.description,
+                    title = categoryName(category.id),
+                    subtitle = categoryDescription(category.id),
                 ) { navController.navigate(Routes.category(category.id)) }
             }
             Spacer(Modifier.height(12.dp))
         }
 
         if (providers.isNotEmpty()) {
-            Text("Providers", fontSize = 18.sp, fontWeight = FontWeight.Bold, color = TextDark)
+            Text(stringResource(R.string.providers), fontSize = 18.sp, fontWeight = FontWeight.Bold, color = TextDark)
             Spacer(Modifier.height(10.dp))
             providers.forEach { provider ->
                 val category = MockData.categoryById(provider.category)
@@ -468,7 +482,7 @@ private fun SearchResults(
                     color = category?.color ?: "#0891B2",
                     bgLight = category?.bgLight ?: "#E0F2FE",
                     title = provider.name,
-                    subtitle = "${category?.name.orEmpty()} • ★ ${provider.rating} • ${provider.priceRange}",
+                    subtitle = "${categoryName(provider.category)} • ★ ${provider.rating} • ${provider.priceRange}",
                 ) { navController.navigate(Routes.provider(provider.id)) }
             }
         }

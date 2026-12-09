@@ -57,12 +57,15 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
+import com.rork.jackofalltrades.R
 import com.rork.jackofalltrades.data.BookingsStore
 import com.rork.jackofalltrades.data.MockData
+import com.rork.jackofalltrades.ui.categoryName
 import com.rork.jackofalltrades.ui.parseHex
 import com.rork.jackofalltrades.ui.theme.TextDark
 import com.rork.jackofalltrades.ui.theme.TextMuted
@@ -79,7 +82,7 @@ fun ProviderDetailScreen(providerId: String, navController: NavController) {
     var showMessageOptions by remember { mutableStateOf(false) }
 
     if (provider == null || category == null) {
-        Box(Modifier.fillMaxSize()) { Text("Provider not found", Modifier.padding(16.dp)) }
+        Box(Modifier.fillMaxSize()) { Text(stringResource(R.string.provider_not_found), Modifier.padding(16.dp)) }
         return
     }
 
@@ -101,13 +104,13 @@ fun ProviderDetailScreen(providerId: String, navController: NavController) {
                     .padding(horizontal = 16.dp, vertical = 8.dp)
             ) {
                 IconButton(onClick = { navController.popBackStack() }) {
-                    Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = "Back", tint = Color.White)
+                    Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back), tint = Color.White)
                 }
                 Spacer(Modifier.weight(1f))
                 IconButton(onClick = { isFavorite = !isFavorite }) {
                     Icon(
                         if (isFavorite) Icons.Outlined.Favorite else Icons.Outlined.FavoriteBorder,
-                        contentDescription = if (isFavorite) "Unfavorite" else "Favorite",
+                        contentDescription = if (isFavorite) stringResource(R.string.unfavorite) else stringResource(R.string.favorite),
                         tint = if (isFavorite) Color(0xFFEF4444) else Color.White,
                     )
                 }
@@ -150,7 +153,7 @@ fun ProviderDetailScreen(providerId: String, navController: NavController) {
                     Column(Modifier.weight(1f)) {
                         Text(provider.name, fontSize = 20.sp, fontWeight = FontWeight.ExtraBold, color = TextDark)
                         Spacer(Modifier.height(4.dp))
-                        Text(category.name, fontSize = 14.sp, color = TextMuted)
+                        Text(categoryName(category.id), fontSize = 14.sp, color = TextMuted)
                         Spacer(Modifier.height(8.dp))
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Row(
@@ -164,7 +167,7 @@ fun ProviderDetailScreen(providerId: String, navController: NavController) {
                                 Text("${provider.rating}", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = Color.White)
                             }
                             Spacer(Modifier.width(8.dp))
-                            Text("(${provider.reviews} reviews)", fontSize = 13.sp, color = TextMuted)
+                            Text(stringResource(R.string.arg_d_reviews, provider.reviews), fontSize = 13.sp, color = TextMuted)
                         }
                     }
                 }
@@ -181,19 +184,19 @@ fun ProviderDetailScreen(providerId: String, navController: NavController) {
                         .padding(horizontal = 16.dp),
                 ) {
                     Row(modifier = Modifier.padding(vertical = 20.dp)) {
-                        QuickInfo(Icons.Outlined.Schedule, provider.responseTime, "Response", accent, Modifier.weight(1f))
+                        QuickInfo(Icons.Outlined.Schedule, provider.responseTime, stringResource(R.string.response), accent, Modifier.weight(1f))
                         VerticalDivider()
-                        QuickInfo(Icons.Outlined.EventAvailable, provider.eta ?: "N/A", "Arrival", accent, Modifier.weight(1f))
+                        QuickInfo(Icons.Outlined.EventAvailable, provider.eta ?: "N/A", stringResource(R.string.arrival), accent, Modifier.weight(1f))
                         VerticalDivider()
-                        QuickInfo(Icons.Outlined.WorkspacePremium, provider.priceRange, "Price Range", accent, Modifier.weight(1f))
+                        QuickInfo(Icons.Outlined.WorkspacePremium, provider.priceRange, stringResource(R.string.price_range), accent, Modifier.weight(1f))
                     }
                 }
 
-                Section("About") {
+                Section(stringResource(R.string.about)) {
                     Text(provider.description, fontSize = 15.sp, color = Color(0xFF475569), lineHeight = 24.sp)
                 }
 
-                Section("Service Areas") {
+                Section(stringResource(R.string.service_areas)) {
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         provider.areas.forEach { area ->
                             Text(
@@ -210,7 +213,7 @@ fun ProviderDetailScreen(providerId: String, navController: NavController) {
                 }
 
                 if (provider.isAvailable && provider.eta != null) {
-                    Section("Availability") {
+                    Section(stringResource(R.string.availability)) {
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
                             modifier = Modifier
@@ -228,18 +231,18 @@ fun ProviderDetailScreen(providerId: String, navController: NavController) {
                             }
                             Spacer(Modifier.width(12.dp))
                             Column {
-                                Text("Available Now", fontSize = 16.sp, fontWeight = FontWeight.Bold, color = TextDark)
-                                Text("Can arrive in ${provider.eta}", fontSize = 14.sp, fontWeight = FontWeight.Medium, color = accent)
+                                Text(stringResource(R.string.available_now), fontSize = 16.sp, fontWeight = FontWeight.Bold, color = TextDark)
+                                Text(stringResource(R.string.can_arrive_in_arg_s, provider.eta.orEmpty()), fontSize = 14.sp, fontWeight = FontWeight.Medium, color = accent)
                             }
                         }
                     }
                 }
 
-                Section("Trust & Safety") {
+                Section(stringResource(R.string.trust_safety)) {
                     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                        TrustBadge(Icons.Outlined.Verified, "Verified", Color(0xFF22C55E), Modifier.weight(1f))
-                        TrustBadge(Icons.Outlined.WorkspacePremium, "Top Rated", Color(0xFF3B82F6), Modifier.weight(1f))
-                        TrustBadge(Icons.Outlined.EventAvailable, "Reliable", Color(0xFF8B5CF6), Modifier.weight(1f))
+                        TrustBadge(Icons.Outlined.Verified, stringResource(R.string.verified), Color(0xFF22C55E), Modifier.weight(1f))
+                        TrustBadge(Icons.Outlined.WorkspacePremium, stringResource(R.string.top_rated), Color(0xFF3B82F6), Modifier.weight(1f))
+                        TrustBadge(Icons.Outlined.EventAvailable, stringResource(R.string.reliable), Color(0xFF8B5CF6), Modifier.weight(1f))
                     }
                 }
 
@@ -257,7 +260,7 @@ fun ProviderDetailScreen(providerId: String, navController: NavController) {
                     ) {
                         Icon(Icons.Outlined.Message, contentDescription = null, tint = accent, modifier = Modifier.size(20.dp))
                         Spacer(Modifier.width(8.dp))
-                        Text("Message", fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = accent)
+                        Text(stringResource(R.string.message), fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = accent)
                     }
                     Button(
                         onClick = {
@@ -269,7 +272,7 @@ fun ProviderDetailScreen(providerId: String, navController: NavController) {
                     ) {
                         Icon(Icons.Outlined.Phone, contentDescription = null, tint = Color.White, modifier = Modifier.size(20.dp))
                         Spacer(Modifier.width(8.dp))
-                        Text("Call", fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                        Text(stringResource(R.string.call), fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
                     }
                 }
 
@@ -287,43 +290,49 @@ fun ProviderDetailScreen(providerId: String, navController: NavController) {
                 .padding(horizontal = 16.dp, vertical = 16.dp)
         ) {
             Column(Modifier.weight(1f)) {
-                Text("Starting from", fontSize = 12.sp, color = TextMuted)
+                Text(stringResource(R.string.starting_from), fontSize = 12.sp, color = TextMuted)
                 Text("$${priceEstimate[provider.priceRange] ?: 50}", fontSize = 22.sp, fontWeight = FontWeight.ExtraBold, color = TextDark)
             }
+            val bookedToast = stringResource(R.string.booked_arg_s_you_ll_find_it_under_bookings, provider.name)
+            val bookedToastSync = stringResource(R.string.booked_arg_s_will_sync_when_online, provider.name)
+            val service = categoryName(category.id)
             Button(
                 onClick = {
                     val booking = BookingsStore.addBooking(
-                        service = category.name,
+                        service = service,
                         provider = provider.name,
                         date = "Today",
                         time = "ASAP",
                         price = "$${priceEstimate[provider.priceRange] ?: 50}",
                     )
-                    val syncNote = if (booking.pendingSync) " • will sync when online" else ""
-                    Toast.makeText(context, "Booked ${provider.name}$syncNote", Toast.LENGTH_LONG).show()
+                    val message = if (booking.pendingSync) bookedToastSync else bookedToast
+                    Toast.makeText(context, message, Toast.LENGTH_LONG).show()
                 },
                 colors = ButtonDefaults.buttonColors(containerColor = accent),
                 shape = RoundedCornerShape(12.dp),
                 contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 32.dp, vertical = 14.dp),
             ) {
-                Text("Book Now", fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.book_now), fontSize = 16.sp, fontWeight = FontWeight.Bold)
             }
         }
     }
 
     if (showMessageOptions) {
-        val greeting = "Hi ${provider.name}, I found you on Jack of all Trades and I'm interested in your ${category.name.lowercase()} service."
+        val greeting = stringResource(
+            R.string.hi_arg_s_i_found_you_on_jack_of_all_trades_and_i_m_interested_in_your_arg_s_service,
+            provider.name, categoryName(category.id).lowercase(),
+        )
         AlertDialog(
             onDismissRequest = { showMessageOptions = false },
-            title = { Text("Message ${provider.name}") },
+            title = { Text(stringResource(R.string.message_arg_s, provider.name)) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Text("How would you like to send your message?", color = TextMuted, fontSize = 14.sp)
-                    MessageOption(Icons.Outlined.Chat, "WhatsApp", Color(0xFF25D366)) {
+                    Text(stringResource(R.string.how_would_you_like_to_send_your_message), color = TextMuted, fontSize = 14.sp)
+                    MessageOption(Icons.Outlined.Chat, stringResource(R.string.whatsapp), Color(0xFF25D366)) {
                         showMessageOptions = false
                         openWhatsApp(context, greeting)
                     }
-                    MessageOption(Icons.Outlined.Sms, "Text message (SMS)", accent) {
+                    MessageOption(Icons.Outlined.Sms, stringResource(R.string.text_message_sms), accent) {
                         showMessageOptions = false
                         openSms(context, greeting)
                     }
@@ -331,7 +340,7 @@ fun ProviderDetailScreen(providerId: String, navController: NavController) {
             },
             confirmButton = {},
             dismissButton = {
-                TextButton(onClick = { showMessageOptions = false }) { Text("Cancel") }
+                TextButton(onClick = { showMessageOptions = false }) { Text(stringResource(R.string.cancel)) }
             },
             containerColor = Color.White,
         )
@@ -364,14 +373,14 @@ private fun openWhatsApp(context: android.content.Context, text: String) {
     // wa.me opens WhatsApp when installed, otherwise WhatsApp's web page.
     val uri = Uri.parse("https://wa.me/${MockData.MESSAGE_NUMBER}?text=${Uri.encode(text)}")
     runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, uri)) }
-        .onFailure { Toast.makeText(context, "Couldn't open WhatsApp", Toast.LENGTH_SHORT).show() }
+        .onFailure { Toast.makeText(context, context.getString(R.string.couldn_t_open_whatsapp), Toast.LENGTH_SHORT).show() }
 }
 
 private fun openSms(context: android.content.Context, text: String) {
     val intent = Intent(Intent.ACTION_SENDTO, Uri.parse("smsto:+${MockData.MESSAGE_NUMBER}"))
         .putExtra("sms_body", text)
     runCatching { context.startActivity(intent) }
-        .onFailure { Toast.makeText(context, "No messaging app found", Toast.LENGTH_SHORT).show() }
+        .onFailure { Toast.makeText(context, context.getString(R.string.no_messaging_app_found), Toast.LENGTH_SHORT).show() }
 }
 
 @Composable
