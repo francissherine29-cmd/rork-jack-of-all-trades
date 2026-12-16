@@ -19,6 +19,7 @@ const CATEGORY_KEYWORDS: Record<string, string> = {
   haircare: 'hair haircut barber salon braids stylist fade beard',
   'pool-service': 'pool swimming clean chlorine filter',
   'self-care': 'self care manicure pedicure massage nails nail spa facial wax waxing relax beauty',
+  'tax-accounting': 'tax taxes accounting accountant bookkeeping bookkeeper payroll invoice audit business filing',
 };
 
 const toWords = (query: string) =>

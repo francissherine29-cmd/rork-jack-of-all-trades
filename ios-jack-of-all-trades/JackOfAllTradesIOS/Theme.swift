@@ -37,6 +37,7 @@ enum Route: Hashable {
     case provider(String)
     case register
     case privacy
+    case allServices
     case savedServices
     case paymentMethods
     case notifications

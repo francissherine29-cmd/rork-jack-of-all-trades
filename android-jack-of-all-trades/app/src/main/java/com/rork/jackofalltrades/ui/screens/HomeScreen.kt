@@ -318,49 +318,20 @@ private fun CategoriesSection(
     navController: NavController,
 ) {
     Column(modifier = Modifier.padding(16.dp)) {
-        SectionHeader(title = stringResource(R.string.browse_services), action = stringResource(R.string.see_all))
+        SectionHeader(
+            title = stringResource(R.string.browse_services),
+            action = stringResource(R.string.see_all),
+            onAction = { navController.navigate(Routes.ALL_SERVICES) },
+        )
         Spacer(Modifier.height(12.dp))
-        MockData.categories.chunked(2).forEach { rowCategories ->
+        MockData.categories.take(6).chunked(2).forEach { rowCategories ->
             Row(
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 rowCategories.forEach { category ->
-                    Card(
-                        onClick = {
-                            navController.navigate(Routes.category(category.id))
-                        },
-                        shape = RoundedCornerShape(16.dp),
-                        colors = CardDefaults.cardColors(containerColor = Color.White),
-                        border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFFF1F5F9)),
-                        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
-                        modifier = Modifier.weight(1f),
-                    ) {
-                        Column(modifier = Modifier.padding(16.dp)) {
-                            Box(
-                                contentAlignment = Alignment.Center,
-                                modifier = Modifier
-                                    .size(48.dp)
-                                    .background(parseHex(category.bgLight), RoundedCornerShape(12.dp))
-                            ) {
-                                Icon(
-                                    iconFor(category.icon),
-                                    contentDescription = categoryName(category.id),
-                                    tint = parseHex(category.color),
-                                    modifier = Modifier.size(24.dp),
-                                )
-                            }
-                            Spacer(Modifier.height(12.dp))
-                            Text(categoryName(category.id), fontSize = 15.sp, fontWeight = FontWeight.Bold, color = TextDark)
-                            Spacer(Modifier.height(4.dp))
-                            Text(
-                                categoryDescription(category.id),
-                                fontSize = 12.sp,
-                                color = TextMuted,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                        }
+                    ServiceCategoryCard(category = category, modifier = Modifier.weight(1f)) {
+                        navController.navigate(Routes.category(category.id))
                     }
                 }
                 if (rowCategories.size == 1) Spacer(Modifier.weight(1f))
@@ -527,12 +498,61 @@ private fun ResultRow(
 }
 
 @Composable
-private fun SectionHeader(title: String, action: String, modifier: Modifier = Modifier) {
+private fun SectionHeader(title: String, action: String, modifier: Modifier = Modifier, onAction: (() -> Unit)? = null) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = modifier.fillMaxWidth()
     ) {
         Text(title, fontSize = 18.sp, fontWeight = FontWeight.Bold, color = TextDark, modifier = Modifier.weight(1f))
-        Text(action, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = Cyan)
+        Text(
+            action,
+            fontSize = 14.sp,
+            fontWeight = FontWeight.SemiBold,
+            color = Cyan,
+            modifier = Modifier.clickable(enabled = onAction != null) { onAction?.invoke() },
+        )
+    }
+}
+
+/** Tappable service-category tile shared by the home grid and the All Services screen. */
+@Composable
+internal fun ServiceCategoryCard(
+    category: com.rork.jackofalltrades.data.ServiceCategory,
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit,
+) {
+    Card(
+        onClick = onClick,
+        shape = RoundedCornerShape(16.dp),
+        colors = CardDefaults.cardColors(containerColor = Color.White),
+        border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFFF1F5F9)),
+        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
+        modifier = modifier,
+    ) {
+        Column(modifier = Modifier.padding(16.dp)) {
+            Box(
+                contentAlignment = Alignment.Center,
+                modifier = Modifier
+                    .size(48.dp)
+                    .background(parseHex(category.bgLight), RoundedCornerShape(12.dp))
+            ) {
+                Icon(
+                    iconFor(category.icon),
+                    contentDescription = categoryName(category.id),
+                    tint = parseHex(category.color),
+                    modifier = Modifier.size(24.dp),
+                )
+            }
+            Spacer(Modifier.height(12.dp))
+            Text(categoryName(category.id), fontSize = 15.sp, fontWeight = FontWeight.Bold, color = TextDark)
+            Spacer(Modifier.height(4.dp))
+            Text(
+                categoryDescription(category.id),
+                fontSize = 12.sp,
+                color = TextMuted,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
     }
 }

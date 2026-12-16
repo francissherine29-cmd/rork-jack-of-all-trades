@@ -1,6 +1,7 @@
 package com.rork.jackofalltrades.ui
 
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.AccountBalance
 import androidx.compose.material.icons.outlined.Build
 import androidx.compose.material.icons.outlined.CarRental
 import androidx.compose.material.icons.outlined.ChildCare
@@ -42,6 +43,7 @@ fun iconFor(key: String): ImageVector = when (key) {
     "cut" -> Icons.Outlined.ContentCut
     "pool" -> Icons.Outlined.Pool
     "spa" -> Icons.Outlined.Spa
+    "account_balance" -> Icons.Outlined.AccountBalance
     else -> Icons.Outlined.Home
 }
 

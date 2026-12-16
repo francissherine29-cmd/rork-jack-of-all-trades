@@ -451,6 +451,37 @@ export const MOCK_PROVIDERS: ServiceProvider[] = [
     isAvailable: true,
     eta: '30 min',
   },
+  // Tax & Accounting
+  {
+    id: '29',
+    name: 'SXM Tax Services',
+    category: 'tax-accounting',
+    rating: 4.8,
+    reviews: 87,
+    priceRange: '$$',
+    areas: ['philipsburg', 'simpson-bay', 'cole-bay', 'cay-hill'],
+    responseTime: '1 day',
+    image: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=200&h=200&fit=crop',
+    description: 'Personal and business tax preparation. Bookkeeping, annual filings, and tax advisory.',
+    phone: '+1-721-555-0129',
+    isAvailable: true,
+    eta: 'Tomorrow',
+  },
+  {
+    id: '30',
+    name: 'Ledger Pro Accounting',
+    category: 'tax-accounting',
+    rating: 4.7,
+    reviews: 64,
+    priceRange: '$$$',
+    areas: ['marigot', 'grand-case', 'orient-bay', 'simpson-bay'],
+    responseTime: '2 hours',
+    image: 'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=200&h=200&fit=crop',
+    description: 'Full-service accounting firm. Payroll, incorporation, audits, and financial planning.',
+    phone: '+1-721-555-0130',
+    isAvailable: false,
+    eta: '2 hours',
+  },
 ];
 
 export const getProvidersByCategory = (categoryId: string): ServiceProvider[] => {

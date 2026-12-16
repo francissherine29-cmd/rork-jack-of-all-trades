@@ -23,6 +23,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.rork.jackofalltrades.R
+import com.rork.jackofalltrades.ui.screens.AllServicesScreen
 import com.rork.jackofalltrades.ui.screens.BookingsScreen
 import com.rork.jackofalltrades.ui.screens.CategoryScreen
 import com.rork.jackofalltrades.ui.screens.HomeScreen
@@ -38,6 +39,7 @@ object Routes {
     const val PROFILE = "profile"
     const val REGISTER = "register"
     const val PRIVACY = "privacy"
+    const val ALL_SERVICES = "all_services"
     const val CATEGORY = "category/{categoryId}"
     const val PROVIDER = "provider/{providerId}"
 
@@ -77,6 +79,7 @@ fun AppNavigation() {
             composable(Routes.PROFILE) { ProfileScreen(navController = navController) }
             composable(Routes.REGISTER) { ProviderRegisterScreen(navController = navController) }
             composable(Routes.PRIVACY) { PrivacyScreen(navController = navController) }
+            composable(Routes.ALL_SERVICES) { AllServicesScreen(navController = navController) }
             composable(Routes.CATEGORY) { backStack ->
                 val categoryId = backStack.arguments?.getString("categoryId").orEmpty()
                 CategoryScreen(categoryId = categoryId, navController = navController)

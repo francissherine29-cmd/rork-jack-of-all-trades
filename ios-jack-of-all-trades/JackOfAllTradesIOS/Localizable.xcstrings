@@ -305,6 +305,22 @@
         }
       }
     },
+    "All Services": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todos los servicios"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tous les services"
+          }
+        }
+      }
+    },
     "Annual $%lld USD signup fee required at the end of this application.": {
       "localizations": {
         "es": {
@@ -669,6 +685,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Les réservations et préférences sont enregistrées sur votre appareil pour que l'app fonctionne hors ligne. Les modifications hors ligne sont marquées en attente et synchronisées à la reconnexion."
+          }
+        }
+      }
+    },
+    "Bookkeeping, taxes, business filing": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contabilidad, impuestos, trámites empresariales"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comptabilité, impôts, formalités d'entreprise"
           }
         }
       }
@@ -2813,6 +2845,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Étape %lld sur 4"
+          }
+        }
+      }
+    },
+    "Tax & Accounting": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impuestos y Contabilidad"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impôts et Comptabilité"
           }
         }
       }

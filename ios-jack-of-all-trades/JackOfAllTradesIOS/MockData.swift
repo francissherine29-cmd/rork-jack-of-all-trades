@@ -23,6 +23,7 @@ enum MockData {
         .init(id: "haircare", name: "Hair Care", description: "Haircuts, styling, braids, treatments", icon: "scissors", color: "#DB2777", bgLight: "#FCE7F3"),
         .init(id: "pool-service", name: "Pool Service", description: "Pool cleaning, maintenance, repairs", icon: "figure.pool.swim", color: "#0284C7", bgLight: "#E0F2FE"),
         .init(id: "self-care", name: "Self Care", description: "Manicure, pedicure, massage", icon: "hands.sparkles.fill", color: "#E11D48", bgLight: "#FFE4E6"),
+        .init(id: "tax-accounting", name: "Tax & Accounting", description: "Bookkeeping, taxes, business filing", icon: "banknote.fill", color: "#059669", bgLight: "#D1FAE5"),
     ]
 
     /// Extra everyday words people type, so search finds the right service.
@@ -43,6 +44,7 @@ enum MockData {
         "haircare": "hair haircut barber salon braids stylist fade beard",
         "pool-service": "pool swimming clean chlorine filter",
         "self-care": "self care manicure pedicure massage nails nail spa facial wax waxing relax beauty",
+        "tax-accounting": "tax taxes accounting accountant bookkeeping bookkeeper payroll invoice audit business filing",
     ]
 
     static let searchSuggestions = ["Massage", "Plumber", "Taxi", "Nails", "Mechanic", "Cleaning"]
@@ -174,6 +176,10 @@ enum MockData {
           "Relaxing massages, manicures, and pedicures. Visit our studio or book an in-villa session.", "+1-721-555-0127", true, "45 min"),
         p("28", "Polished Nail Bar", "self-care", 4.7, 121, "$", ["cole-bay", "cay-hill", "marigot", "grand-case"], "20 min",
           "Manicures, pedicures, gel and acrylic nails. Walk-ins welcome, mobile service available.", "+1-721-555-0128", true, "30 min"),
+        p("29", "SXM Tax Services", "tax-accounting", 4.8, 87, "$$", ["philipsburg", "simpson-bay", "cole-bay", "cay-hill"], "1 day",
+          "Personal and business tax preparation. Bookkeeping, annual filings, and tax advisory.", "+1-721-555-0129", true, "Tomorrow"),
+        p("30", "Ledger Pro Accounting", "tax-accounting", 4.7, 64, "$$$", ["marigot", "grand-case", "orient-bay", "simpson-bay"], "2 hours",
+          "Full-service accounting firm. Payroll, incorporation, audits, and financial planning.", "+1-721-555-0130", false, "2 hours"),
     ]
 
     static let defaultBookings: [Booking] = [

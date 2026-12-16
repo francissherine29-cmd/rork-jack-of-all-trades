@@ -23,6 +23,7 @@ object MockData {
         ServiceCategory("haircare", "Hair Care", "Haircuts, styling, braids, treatments", "cut", "#DB2777", "#FCE7F3"),
         ServiceCategory("pool-service", "Pool Service", "Pool cleaning, maintenance, repairs", "pool", "#0284C7", "#E0F2FE"),
         ServiceCategory("self-care", "Self Care", "Manicure, pedicure, massage", "spa", "#E11D48", "#FFE4E6"),
+        ServiceCategory("tax-accounting", "Tax & Accounting", "Bookkeeping, taxes, business filing", "account_balance", "#059669", "#D1FAE5"),
     )
 
     /** Extra everyday words people type, so search finds the right service. */
@@ -43,6 +44,7 @@ object MockData {
         "haircare" to "hair haircut barber salon braids stylist fade beard",
         "pool-service" to "pool swimming clean chlorine filter",
         "self-care" to "self care manicure pedicure massage nails nail spa facial wax waxing relax beauty",
+        "tax-accounting" to "tax taxes accounting accountant bookkeeping bookkeeper payroll invoice audit business filing",
     )
 
     /** Categories whose name, description or keywords match the typed text. */
@@ -227,6 +229,15 @@ object MockData {
             listOf("cole-bay", "cay-hill", "marigot", "grand-case"), "20 min",
             "Manicures, pedicures, gel and acrylic nails. Walk-ins welcome, mobile service available.",
             "+1-721-555-0128", true, "30 min"),
+        // Tax & Accounting
+        ServiceProvider("29", "SXM Tax Services", "tax-accounting", 4.8, 87, "$$",
+            listOf("philipsburg", "simpson-bay", "cole-bay", "cay-hill"), "1 day",
+            "Personal and business tax preparation. Bookkeeping, annual filings, and tax advisory.",
+            "+1-721-555-0129", true, "Tomorrow"),
+        ServiceProvider("30", "Ledger Pro Accounting", "tax-accounting", 4.7, 64, "$$$",
+            listOf("marigot", "grand-case", "orient-bay", "simpson-bay"), "2 hours",
+            "Full-service accounting firm. Payroll, incorporation, audits, and financial planning.",
+            "+1-721-555-0130", false, "2 hours"),
     )
 
     val defaultBookings = listOf(

@@ -103,9 +103,18 @@ struct HomeView: View {
 
     private var categoryGrid: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Services").font(.system(size: 20, weight: .bold)).foregroundStyle(Theme.textDark)
+            HStack {
+                Text("Services").font(.system(size: 20, weight: .bold)).foregroundStyle(Theme.textDark)
+                Spacer()
+                NavigationLink(value: Route.allServices) {
+                    Text("See All")
+                        .font(.system(size: 15, weight: .semibold))
+                        .foregroundStyle(Theme.cyan)
+                }
+                .buttonStyle(PressableStyle())
+            }
             LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
-                ForEach(MockData.categories) { category in
+                ForEach(MockData.categories.prefix(6)) { category in
                     NavigationLink(value: Route.category(category.id)) {
                         CategoryTile(category: category)
                     }
@@ -139,7 +148,7 @@ struct HomeView: View {
     }
 }
 
-private struct CategoryTile: View {
+struct CategoryTile: View {
     let category: ServiceCategory
 
     var body: some View {

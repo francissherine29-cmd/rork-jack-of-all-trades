@@ -8,6 +8,7 @@
     <string name="add_payment_method">Ajouter un moyen de paiement</string>
     <string name="airport_transfers_island_tours_rides">Transferts aéroport, tours de l\'île, trajets</string>
     <string name="all_areas">Toutes les zones</string>
+    <string name="all_services">Tous les services</string>
     <string name="annual_arg_d_usd_signup_fee_required_at_the_end_of_this_application">Des frais d\'inscription annuels de %1$d $ USD sont requis à la fin de cette demande.</string>
     <string name="annual_provider_signup_fee">Frais d\'inscription annuels</string>
     <string name="any_time">N\'importe quand</string>
@@ -36,6 +37,7 @@
     <string name="booking_confirmed">Réservation confirmée</string>
     <string name="bookings">Réservations</string>
     <string name="bookings_and_preferences_are_stored_on_your_device_so_the_app_works_offline_changes_made_offline_are_marked_as_pending_and_synced_when_you_reconnect">Les réservations et préférences sont enregistrées sur votre appareil pour que l\'app fonctionne hors ligne. Les modifications hors ligne sont marquées en attente et synchronisées à la reconnexion.</string>
+    <string name="bookkeeping_taxes_business_filing">Comptabilité, impôts, formalités d\'entreprise</string>
     <string name="browse_services">Explorer les services</string>
     <string name="browsing_cached_data_some_features_limited">Données en cache • Certaines fonctions limitées</string>
     <string name="business_information">Informations sur l\'entreprise</string>
@@ -176,6 +178,7 @@
     <string name="starting_from">À partir de</string>
     <string name="step_arg_d_of_4">Étape %1$d sur 4</string>
     <string name="sxm_rides_will_pick_you_up_today_at_2_30_pm">SXM Rides viendra vous chercher aujourd\'hui à 14h30.</string>
+    <string name="tax_accounting">Impôts et Comptabilité</string>
     <string name="taxi">Taxi</string>
     <string name="taxi_transport">Taxi et Transport</string>
     <string name="text_message_sms">Message texte (SMS)</string>

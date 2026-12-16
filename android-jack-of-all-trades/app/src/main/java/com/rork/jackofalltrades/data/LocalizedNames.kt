@@ -21,6 +21,7 @@ object LocalizedNames {
         "haircare" to R.string.hair_care,
         "pool-service" to R.string.pool_service,
         "self-care" to R.string.self_care,
+        "tax-accounting" to R.string.tax_accounting,
     )
 
     val categoryDescriptions = mapOf(
@@ -40,6 +41,7 @@ object LocalizedNames {
         "haircare" to R.string.haircuts_styling_braids_treatments,
         "pool-service" to R.string.pool_cleaning_maintenance_repairs,
         "self-care" to R.string.manicure_pedicure_massage,
+        "tax-accounting" to R.string.bookkeeping_taxes_business_filing,
     )
 
     val arrivalTimes = mapOf(

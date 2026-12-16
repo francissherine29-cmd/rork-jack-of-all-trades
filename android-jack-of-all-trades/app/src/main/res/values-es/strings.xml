@@ -8,6 +8,7 @@
     <string name="add_payment_method">Agregar método de pago</string>
     <string name="airport_transfers_island_tours_rides">Traslados al aeropuerto, tours por la isla, viajes</string>
     <string name="all_areas">Todas las zonas</string>
+    <string name="all_services">Todos los servicios</string>
     <string name="annual_arg_d_usd_signup_fee_required_at_the_end_of_this_application">Se requiere una cuota anual de $%1$d USD al final de esta solicitud.</string>
     <string name="annual_provider_signup_fee">Cuota Anual de Registro</string>
     <string name="any_time">Cualquier momento</string>
@@ -36,6 +37,7 @@
     <string name="booking_confirmed">Reserva confirmada</string>
     <string name="bookings">Reservas</string>
     <string name="bookings_and_preferences_are_stored_on_your_device_so_the_app_works_offline_changes_made_offline_are_marked_as_pending_and_synced_when_you_reconnect">Las reservas y preferencias se guardan en tu dispositivo para que la app funcione sin conexión. Los cambios sin conexión se marcan como pendientes y se sincronizan al reconectarte.</string>
+    <string name="bookkeeping_taxes_business_filing">Contabilidad, impuestos, trámites empresariales</string>
     <string name="browse_services">Explorar servicios</string>
     <string name="browsing_cached_data_some_features_limited">Viendo datos guardados • Algunas funciones limitadas</string>
     <string name="business_information">Información del Negocio</string>
@@ -176,6 +178,7 @@
     <string name="starting_from">Desde</string>
     <string name="step_arg_d_of_4">Paso %1$d de 4</string>
     <string name="sxm_rides_will_pick_you_up_today_at_2_30_pm">SXM Rides te recogerá hoy a las 2:30 PM.</string>
+    <string name="tax_accounting">Impuestos y Contabilidad</string>
     <string name="taxi">Taxi</string>
     <string name="taxi_transport">Taxi y Transporte</string>
     <string name="text_message_sms">Mensaje de texto (SMS)</string>

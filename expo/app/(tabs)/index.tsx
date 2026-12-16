@@ -33,6 +33,7 @@ import {
   Scissors,
   Waves,
   Flower2,
+  Calculator,
   X,
   ChevronRight,
   SearchX,
@@ -62,6 +63,7 @@ const ICONS: Record<string, React.ElementType> = {
   Scissors,
   Waves,
   Flower2,
+  Calculator,
 };
 
 const SUGGESTIONS = ['Massage', 'Plumber', 'Taxi', 'Nails', 'Mechanic', 'Cleaning'];
@@ -316,13 +318,13 @@ export default function HomeScreen() {
         <View style={styles.categoriesSection}>
           <View style={styles.sectionHeader}>
             <Text style={styles.sectionTitle}>Browse Services</Text>
-            <TouchableOpacity onPress={() => router.push('/' as never)}>
+            <TouchableOpacity onPress={() => router.push('/all-services')}>
               <Text style={styles.seeAll}>See All</Text>
             </TouchableOpacity>
           </View>
           
           <View style={styles.categoriesGrid}>
-            {SERVICE_CATEGORIES.map((category) => {
+            {SERVICE_CATEGORIES.slice(0, 6).map((category) => {
               const IconComponent = ICONS[category.icon];
               return (
                 <TouchableOpacity

@@ -138,6 +138,14 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     color: '#E11D48',
     bgGradient: ['#FFE4E6', '#E11D48'],
   },
+  {
+    id: 'tax-accounting',
+    name: 'Tax & Accounting',
+    description: 'Bookkeeping, taxes, business filing',
+    icon: 'Calculator',
+    color: '#059669',
+    bgGradient: ['#D1FAE5', '#059669'],
+  },
 ];
 
 /** Number every "Message" button goes to while testing (+1 721 588-9667). */

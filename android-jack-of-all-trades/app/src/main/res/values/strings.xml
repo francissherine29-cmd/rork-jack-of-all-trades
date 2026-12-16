@@ -8,6 +8,7 @@
     <string name="add_payment_method">Add payment method</string>
     <string name="airport_transfers_island_tours_rides">Airport transfers, island tours, rides</string>
     <string name="all_areas">All Areas</string>
+    <string name="all_services">All Services</string>
     <string name="annual_arg_d_usd_signup_fee_required_at_the_end_of_this_application">Annual $%1$d USD signup fee required at the end of this application.</string>
     <string name="annual_provider_signup_fee">Annual Provider Signup Fee</string>
     <string name="any_time">Any Time</string>
@@ -36,6 +37,7 @@
     <string name="booking_confirmed">Booking confirmed</string>
     <string name="bookings">Bookings</string>
     <string name="bookings_and_preferences_are_stored_on_your_device_so_the_app_works_offline_changes_made_offline_are_marked_as_pending_and_synced_when_you_reconnect">Bookings and preferences are stored on your device so the app works offline. Changes made offline are marked as pending and synced when you reconnect.</string>
+    <string name="bookkeeping_taxes_business_filing">Bookkeeping, taxes, business filing</string>
     <string name="browse_services">Browse Services</string>
     <string name="browsing_cached_data_some_features_limited">Browsing cached data • Some features limited</string>
     <string name="business_information">Business Information</string>
@@ -176,6 +178,7 @@
     <string name="starting_from">Starting from</string>
     <string name="step_arg_d_of_4">Step %1$d of 4</string>
     <string name="sxm_rides_will_pick_you_up_today_at_2_30_pm">SXM Rides will pick you up today at 2:30 PM.</string>
+    <string name="tax_accounting">Tax &amp; Accounting</string>
     <string name="taxi">Taxi</string>
     <string name="taxi_transport">Taxi &amp; Transport</string>
     <string name="text_message_sms">Text message (SMS)</string>
