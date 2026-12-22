@@ -41,23 +41,21 @@ def slug(text: str) -> str:
 
 
 def android_format(value: str) -> str:
-    """Convert iOS %@ / %lld to positional Android %1$s / %1$d."""
-    if "%@" not in value and "%lld" not in value:
+    """Convert iOS %@ / %lld (and %1$@ style) to positional Android %1$s / %1$d."""
+    pattern = re.compile(r"%(?:(\d+)\$)?(@|lld)")
+    if not pattern.search(value):
         return value
     out, n = [], 0
-    i = 0
-    while i < len(value):
-        if value.startswith("%@", i):
-            n += 1
-            out.append(f"%{n}$s")
-            i += 2
-        elif value.startswith("%lld", i):
-            n += 1
-            out.append(f"%{n}$d")
-            i += 4
+    pos = 0
+    for m in pattern.finditer(value):
+        out.append(value[pos:m.start()])
+        if m.group(1):
+            n = int(m.group(1))
         else:
-            out.append(value[i])
-            i += 1
+            n += 1
+        out.append(f"%{n}$s" if m.group(2) == "@" else f"%{n}$d")
+        pos = m.end()
+    out.append(value[pos:])
     return "".join(out)
 
 

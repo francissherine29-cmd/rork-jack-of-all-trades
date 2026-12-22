@@ -4,6 +4,7 @@ import android.content.res.Configuration
 import android.os.Bundle
 import android.os.LocaleList
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.LocalActivityResultRegistryOwner
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.CompositionLocalProvider
@@ -27,7 +28,14 @@ class MainActivity : ComponentActivity() {
                 config.setLocales(LocaleList(Locale.forLanguageTag(language)))
                 createConfigurationContext(config)
             }
-            CompositionLocalProvider(LocalContext provides localeContext) {
+            // LocalActivityResultRegistryOwner must be provided explicitly:
+            // overriding LocalContext above would otherwise break
+            // rememberLauncherForActivityResult (e.g. photo picker on the
+            // Become a Provider screen) and crash the app.
+            CompositionLocalProvider(
+                LocalContext provides localeContext,
+                LocalActivityResultRegistryOwner provides this,
+            ) {
                 AppTheme {
                     AppNavigation()
                 }

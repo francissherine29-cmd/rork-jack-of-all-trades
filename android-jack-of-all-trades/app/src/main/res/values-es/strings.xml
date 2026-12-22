@@ -18,7 +18,7 @@
     <string name="arg_d_providers_available">%1$d proveedores disponibles</string>
     <string name="arg_d_reviews">(%1$d reseñas)</string>
     <string name="arg_s_attached">%1$s • adjunto</string>
-    <string name="arg_s_with_arg_s">%1$@ con %2$@</string>
+    <string name="arg_s_with_arg_s">%1$s con %2$s</string>
     <string name="arrival">Llegada</string>
     <string name="asap">Lo antes posible</string>
     <string name="auto_repairs_maintenance_towing">Reparaciones, mantenimiento y grúas</string>

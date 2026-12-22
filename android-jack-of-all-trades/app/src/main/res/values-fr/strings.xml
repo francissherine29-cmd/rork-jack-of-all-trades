@@ -18,7 +18,7 @@
     <string name="arg_d_providers_available">%1$d prestataires disponibles</string>
     <string name="arg_d_reviews">(%1$d avis)</string>
     <string name="arg_s_attached">%1$s • joint</string>
-    <string name="arg_s_with_arg_s">%1$@ avec %2$@</string>
+    <string name="arg_s_with_arg_s">%1$s avec %2$s</string>
     <string name="arrival">Arrivée</string>
     <string name="asap">Dès que possible</string>
     <string name="auto_repairs_maintenance_towing">Réparations, entretien et remorquage</string>
