@@ -63,6 +63,7 @@
     <string name="construction">Construction</string>
     <string name="continue_">Continuer</string>
     <string name="couldn_t_open_whatsapp">Impossible d\'ouvrir WhatsApp</string>
+    <string name="couldn_t_send_your_application_please_check_your_connection_and_try_again">Impossible d\'envoyer votre demande. Veuillez vérifier votre connexion et réessayer.</string>
     <string name="data_storage_offline_use">Stockage et utilisation hors ligne</string>
     <string name="data_we_collect">Données que nous collectons</string>
     <string name="default_">Par défaut</string>
@@ -171,6 +172,7 @@
     <string name="see_all">Tout voir</string>
     <string name="select_area">Choisir une zone</string>
     <string name="self_care">Bien-être</string>
+    <string name="sending_your_application">Envoi de votre demande…</string>
     <string name="service_areas">Zones desservies</string>
     <string name="service_category">Catégorie de service</string>
     <string name="services">Services</string>

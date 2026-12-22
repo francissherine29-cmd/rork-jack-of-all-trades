@@ -37,6 +37,7 @@ import {
 import { SERVICE_CATEGORIES, SXM_AREAS } from '@/constants/services';
 import { useProviderContext, SIGNUP_FEE_AMOUNT, type PaymentMethodType, type IdentificationType } from '@/context/ProviderContext';
 import * as ImagePicker from 'expo-image-picker';
+import { sendProviderApplication } from '@/lib/applicationApi';
 
 const PRICE_RANGES = [
   { id: '$', label: '$', description: 'Budget friendly' },
@@ -291,6 +292,33 @@ export default function ProviderRegisterScreen() {
 
     setIsSubmitting(true);
     try {
+      const categoryName =
+        SERVICE_CATEGORIES.find((c) => c.id === formData.category)?.name ?? formData.category;
+      const areaNames = formData.areas
+        .map((id) => SXM_AREAS.find((a) => a.id === id)?.name ?? id)
+        .join(', ');
+      const sent = await sendProviderApplication(
+        {
+          businessName: formData.name,
+          category: categoryName,
+          area: areaNames,
+          phone: formData.phone,
+          email: formData.email,
+          description: formData.description,
+          idType: formData.identificationType.includes('passport') ? 'Passport' : 'ID card',
+        },
+        formData.photoUri,
+        formData.identificationUri,
+        formData.businessLicenseUri,
+      );
+      if (!sent) {
+        Alert.alert(
+          "Couldn't send your application",
+          'Please check your connection and try again.'
+        );
+        return;
+      }
+
       await registerProvider({
         name: formData.name,
         email: formData.email,

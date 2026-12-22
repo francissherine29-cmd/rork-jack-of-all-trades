@@ -1,5 +1,6 @@
 package com.rork.jackofalltrades.ui.screens
 
+import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
@@ -32,6 +33,7 @@ import androidx.compose.material.icons.outlined.Face
 import androidx.compose.material.icons.outlined.Work
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -45,10 +47,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -58,7 +62,9 @@ import com.rork.jackofalltrades.R
 import com.rork.jackofalltrades.data.IdType
 import com.rork.jackofalltrades.data.MockData
 import com.rork.jackofalltrades.data.ProviderApplication
+import com.rork.jackofalltrades.data.ApplicationUploader
 import com.rork.jackofalltrades.data.ProviderStore
+import kotlinx.coroutines.launch
 import com.rork.jackofalltrades.ui.categoryName
 import com.rork.jackofalltrades.ui.parseHex
 import com.rork.jackofalltrades.ui.theme.Cyan
@@ -73,15 +79,31 @@ fun ProviderRegisterScreen(navController: NavController) {
     var step by remember { mutableStateOf(1) }
     var form by remember { mutableStateOf(ProviderApplication()) }
     var showSuccess by remember { mutableStateOf(false) }
+    var showSendError by remember { mutableStateOf(false) }
+    var submitting by remember { mutableStateOf(false) }
+    var photoUri by remember { mutableStateOf<Uri?>(null) }
+    var idUri by remember { mutableStateOf<Uri?>(null) }
+    var licenseUri by remember { mutableStateOf<Uri?>(null) }
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
 
     val pickPhoto = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
-        if (uri != null) form = form.copy(photoAttached = true)
+        if (uri != null) {
+            photoUri = uri
+            form = form.copy(photoAttached = true)
+        }
     }
     val pickId = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
-        if (uri != null) form = form.copy(idAttached = true)
+        if (uri != null) {
+            idUri = uri
+            form = form.copy(idAttached = true)
+        }
     }
     val pickLicense = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
-        if (uri != null) form = form.copy(licenseAttached = true)
+        if (uri != null) {
+            licenseUri = uri
+            form = form.copy(licenseAttached = true)
+        }
     }
 
     val canContinue = when (step) {
@@ -158,26 +180,56 @@ fun ProviderRegisterScreen(navController: NavController) {
                     if (step < 4) {
                         step++
                     } else {
-                        ProviderStore.submit(form)
-                        showSuccess = true
+                        val submittedForm = form
+                        submitting = true
+                        scope.launch {
+                            val sent = runCatching {
+                                ApplicationUploader.send(context, submittedForm, photoUri, idUri, licenseUri)
+                            }.getOrDefault(false)
+                            submitting = false
+                            if (sent) {
+                                ProviderStore.submit(submittedForm)
+                                showSuccess = true
+                            } else {
+                                showSendError = true
+                            }
+                        }
                     }
                 },
-                enabled = canContinue,
+                enabled = canContinue && !submitting,
                 shape = RoundedCornerShape(12.dp),
                 colors = ButtonDefaults.buttonColors(containerColor = Cyan),
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(52.dp),
             ) {
-                Text(
-                    if (step < 4) stringResource(R.string.continue_)
-                    else stringResource(R.string.pay_arg_d_submit, SIGNUP_FEE_USD),
-                    fontSize = 16.sp,
-                    fontWeight = FontWeight.Bold,
-                )
+                if (submitting) {
+                    CircularProgressIndicator(color = Color.White, modifier = Modifier.size(22.dp))
+                } else {
+                    Text(
+                        if (step < 4) stringResource(R.string.continue_)
+                        else stringResource(R.string.pay_arg_d_submit, SIGNUP_FEE_USD),
+                        fontSize = 16.sp,
+                        fontWeight = FontWeight.Bold,
+                    )
+                }
             }
             Spacer(Modifier.height(32.dp))
         }
+    }
+
+    if (showSendError) {
+        AlertDialog(
+            onDismissRequest = { showSendError = false },
+            text = {
+                Text(stringResource(R.string.couldn_t_send_your_application_please_check_your_connection_and_try_again))
+            },
+            confirmButton = {
+                TextButton(onClick = { showSendError = false }) {
+                    Text(stringResource(R.string.done), color = Cyan, fontWeight = FontWeight.Bold)
+                }
+            },
+        )
     }
 
     if (showSuccess) {

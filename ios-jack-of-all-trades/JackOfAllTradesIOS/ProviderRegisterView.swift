@@ -9,6 +9,8 @@ struct ProviderRegisterView: View {
     @State private var step = 1
     @State private var form = ProviderApplication()
     @State private var showSuccess = false
+    @State private var showSendError = false
+    @State private var submitting = false
 
     @State private var photoItem: PhotosPickerItem?
     @State private var idItem: PhotosPickerItem?
@@ -54,20 +56,38 @@ struct ProviderRegisterView: View {
                         if step < 4 {
                             withAnimation(.snappy) { step += 1 }
                         } else {
-                            providerStore.submit(form)
-                            showSuccess = true
+                            let submittedForm = form
+                            submitting = true
+                            Task {
+                                let sent = await ApplicationUploader.send(
+                                    form: submittedForm, photo: photoItem, id: idItem, license: licenseItem)
+                                submitting = false
+                                if sent {
+                                    providerStore.submit(submittedForm)
+                                    showSuccess = true
+                                } else {
+                                    showSendError = true
+                                }
+                            }
                         }
                     } label: {
+                        if submitting {
+                            HStack(spacing: 10) {
+                                ProgressView().tint(.white)
+                                Text("Sending your application…")
+                            }
+                        } else {
                         Text(step < 4 ? LocalizedStringKey("Continue") : LocalizedStringKey("Pay $\(signupFee) & Submit"))
                             .font(.system(size: 16, weight: .bold))
                             .foregroundStyle(.white)
                             .frame(maxWidth: .infinity)
                             .frame(height: 52)
-                            .background(canContinue ? Theme.cyan : Theme.cyan.opacity(0.4),
+                            .background(canContinue && !submitting ? Theme.cyan : Theme.cyan.opacity(0.4),
                                         in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                        }
                     }
                     .buttonStyle(PressableStyle())
-                    .disabled(!canContinue)
+                    .disabled(!canContinue || submitting)
                     .sensoryFeedback(.success, trigger: showSuccess)
                 }
                 .padding(16)
@@ -98,6 +118,9 @@ struct ProviderRegisterView: View {
         .onChange(of: photoItem) { _, item in if item != nil { form.photoAttached = true } }
         .onChange(of: idItem) { _, item in if item != nil { form.idAttached = true } }
         .onChange(of: licenseItem) { _, item in if item != nil { form.licenseAttached = true } }
+        .alert("Couldn't send your application. Please check your connection and try again.", isPresented: $showSendError) {
+            Button("Done") { }
+        }
         .alert("Application Submitted", isPresented: $showSuccess) {
             Button("Done") { dismiss() }
         } message: {

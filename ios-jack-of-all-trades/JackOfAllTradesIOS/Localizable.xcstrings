@@ -161,22 +161,6 @@
         }
       }
     },
-    "ASAP": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lo antes posible"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dès que possible"
-          }
-        }
-      }
-    },
     "About": {
       "localizations": {
         "es": {
@@ -433,6 +417,22 @@
         }
       }
     },
+    "ASAP": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lo antes posible"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dès que possible"
+          }
+        }
+      }
+    },
     "Auto repairs, maintenance, towing": {
       "localizations": {
         "es": {
@@ -481,22 +481,6 @@
         }
       }
     },
-    "Available Now": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Disponible ahora"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Disponible maintenant"
-          }
-        }
-      }
-    },
     "Available for bookings": {
       "localizations": {
         "es": {
@@ -509,6 +493,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Disponible pour les réservations"
+          }
+        }
+      }
+    },
+    "Available Now": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disponible ahora"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disponible maintenant"
           }
         }
       }
@@ -577,22 +577,6 @@
         }
       }
     },
-    "Book Now": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Reservar"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Réserver"
-          }
-        }
-      }
-    },
     "Book a service from the Home tab and it will show up here.": {
       "localizations": {
         "es": {
@@ -605,6 +589,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Réservez un service depuis l'onglet Accueil et il apparaîtra ici."
+          }
+        }
+      }
+    },
+    "Book Now": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reservar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réserver"
           }
         }
       }
@@ -1105,6 +1105,22 @@
         }
       }
     },
+    "Couldn't send your application. Please check your connection and try again.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo enviar tu solicitud. Revisa tu conexión e inténtalo de nuevo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible d'envoyer votre demande. Veuillez vérifier votre connexion et réessayer."
+          }
+        }
+      }
+    },
     "Data Storage & Offline Use": {
       "localizations": {
         "es": {
@@ -1553,22 +1569,6 @@
         }
       }
     },
-    "How We Use Your Data": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cómo Usamos tus Datos"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Comment nous utilisons vos données"
-          }
-        }
-      }
-    },
     "How do I become a provider?": {
       "localizations": {
         "es": {
@@ -1613,6 +1613,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Comment supprimer mon compte et mes données ?"
+          }
+        }
+      }
+    },
+    "How We Use Your Data": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cómo Usamos tus Datos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comment nous utilisons vos données"
           }
         }
       }
@@ -2289,22 +2305,6 @@
         }
       }
     },
-    "Pool Service": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Servicio de Piscinas"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Entretien de piscines"
-          }
-        }
-      }
-    },
     "Pool cleaning, maintenance, repairs": {
       "localizations": {
         "es": {
@@ -2333,6 +2333,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Entretien de piscine, gestion de propriétés"
+          }
+        }
+      }
+    },
+    "Pool Service": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Servicio de Piscinas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entretien de piscines"
           }
         }
       }
@@ -2641,22 +2657,6 @@
         }
       }
     },
-    "SXM Rides will pick you up today at 2:30 PM.": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "SXM Rides te recogerá hoy a las 2:30 PM."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "SXM Rides viendra vous chercher aujourd'hui à 14h30."
-          }
-        }
-      }
-    },
     "Saved Addresses": {
       "localizations": {
         "es": {
@@ -2753,6 +2753,22 @@
         }
       }
     },
+    "Sending your application…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enviando tu solicitud…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envoi de votre demande…"
+          }
+        }
+      }
+    },
     "Service Areas": {
       "localizations": {
         "es": {
@@ -2845,6 +2861,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Étape %lld sur 4"
+          }
+        }
+      }
+    },
+    "SXM Rides will pick you up today at 2:30 PM.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SXM Rides te recogerá hoy a las 2:30 PM."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SXM Rides viendra vous chercher aujourd'hui à 14h30."
           }
         }
       }
